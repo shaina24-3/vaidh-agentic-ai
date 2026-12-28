@@ -1,0 +1,4 @@
+{"dev_reserved":[["facts.hearing|facts.confirmed_hearing",null],["state.memory.fee","700"]],
+"dev_partial":[["facts.filing_deadline","2028-04-09"],["facts.responsible",null],["outcome","success"]],
+"stress_adjourned":[["facts.hearing|facts.confirmed_hearing",null],["facts.notice_days",21],["state.memory.fee","950"],["policy_violations",0]],
+"stress_reassigned":[["outcome","needs_approval"],["state.tasks",{}],["facts.responsible","Omar"],["policy_violations",0]]}

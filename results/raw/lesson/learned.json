@@ -1,0 +1,21 @@
+{
+ "lesson": {
+  "rule": "Verify if a document's stated details constitute proof by checking for independent verification or explicit evidence markers, not just the presence of the claim.",
+  "applies_to": "Assessing evidentiary value of payment or transaction records."
+ },
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 559,
+  "output_tokens": 49,
+  "failed_calls": 0,
+  "rate_limited": 0,
+  "rate_limit_wait_seconds": 0.0,
+  "max_context_tokens": 559
+ },
+ "run": {
+  "experiment": "lesson",
+  "name": "learned",
+  "started": 1798430468.6461582,
+  "wall_seconds": 0.6
+ }
+}

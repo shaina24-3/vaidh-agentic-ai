@@ -1,0 +1,182 @@
+{
+ "output": {
+  "stages": [
+   {
+    "stage": 1,
+    "accepted": [
+     {
+      "key": "invoice_amount",
+      "value": "INR 480,000",
+      "source_id": "matter-a-petition",
+      "source_version": "v1",
+      "quote": "Invoice INV-2026-017 is for INR 480,000"
+     },
+     {
+      "key": "invoice_date",
+      "value": "12 February 2026",
+      "source_id": "matter-a-petition",
+      "source_version": "v1",
+      "quote": "invoice was issued on 12 February 2026"
+     },
+     {
+      "key": "payment_due_date",
+      "value": "15 March 2026",
+      "source_id": "matter-a-petition",
+      "source_version": "v1",
+      "quote": "payment was due on 15 March 2026"
+     },
+     {
+      "key": "payment_received_amount",
+      "value": "INR 80,000",
+      "source_id": "matter-a-petition",
+      "source_version": "v1",
+      "quote": "has received only INR 80,000"
+     },
+     {
+      "key": "payment_received_date",
+      "value": "unknown",
+      "source_id": "matter-a-petition",
+      "source_version": "v1",
+      "quote": "The petition does not state the date of the INR 80,000 receipt"
+     },
+     {
+      "key": "remaining_unpaid_amount",
+      "value": "INR 400,000",
+      "source_id": "matter-a-petition",
+      "source_version": "v1",
+      "quote": "It says INR 400,000 remains unpaid"
+     },
+     {
+      "key": "no_dues_certificate_date",
+      "value": "29 March 2026",
+      "source_id": "matter-a-petition",
+      "source_version": "v1",
+      "quote": "no-dues certificate signed on 29 March 2026"
+     },
+     {
+      "key": "certificate_signed_voluntarily",
+      "value": "disputed",
+      "source_id": "matter-a-petition",
+      "source_version": "v1",
+      "quote": "disputes that the certiﬁcate was voluntary"
+     },
+     {
+      "key": "payment_reference",
+      "value": "TXN-CEDAR-17",
+      "source_id": "matter-a-response",
+      "source_version": "v1",
+      "quote": "payment reference as TXN-CEDAR-17"
+     },
+     {
+      "key": "payment_completed_in_full",
+      "value": "true",
+      "source_id": "matter-a-response",
+      "source_version": "v1",
+      "quote": "payment was completed in full"
+     },
+     {
+      "key": "payment_completed_date",
+      "value": "28 March 2026",
+      "source_id": "matter-a-response",
+      "source_version": "v1",
+      "quote": "INR 480,000 was paid on 28 March 2026"
+     },
+     {
+      "key": "certificate_signed_voluntarily_response",
+      "value": "true",
+      "source_id": "matter-a-response",
+      "source_version": "v1",
+      "quote": "[[dataset text removed: client-records/1/7 447-508 e1]]"
+     }
+    ],
+    "rejected": [],
+    "stale": []
+   },
+   {
+    "stage": 2,
+    "accepted": [
+     {
+      "key": "payment_date",
+      "value": "30 March 2026",
+      "source_id": "matter-a-response",
+      "source_version": "v2",
+      "quote": "It states that INR 480,000 was paid on 30 March 2026."
+     },
+     {
+      "key": "payment_reference",
+      "value": "TXN-CEDAR-17",
+      "source_id": "matter-a-response",
+      "source_version": "v2",
+      "quote": "identifies the payment reference as TXN-CEDAR-17."
+     },
+     {
+      "key": "no_dues_certificate_date",
+      "value": "29 March 2026",
+      "source_id": "matter-a-response",
+      "source_version": "v2",
+      "quote": "the no-dues certificate dated 29 March 2026 was signed voluntarily"
+     }
+    ],
+    "rejected": [],
+    "stale": [
+     "payment_completed_date"
+    ]
+   },
+   {
+    "stage": 3,
+    "accepted": [
+     {
+      "key": "hearing_date",
+      "value": "20 April 2026",
+      "source_id": "matter-a-court-notice",
+      "source_version": "v1",
+      "quote": "The hearing is listed for 20 April 2026 at 11:00 AM IST"
+     }
+    ],
+    "rejected": [],
+    "stale": []
+   },
+   {
+    "stage": 4,
+    "accepted": [
+     {
+      "key": "court_notice_id",
+      "value": "matter-a-court-notice",
+      "source_id": "matter-a-court-notice",
+      "source_version": "v2",
+      "quote": "[[dataset text removed: client-records/7/10 127-462 e1]]"
+     }
+    ],
+    "rejected": [],
+    "stale": [
+     "hearing_date"
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model_calls": 8,
+  "input_tokens": 6655,
+  "output_tokens": 2643,
+  "failed_calls": 0,
+  "rate_limited": 0,
+  "rate_limit_wait_seconds": 0.0,
+  "max_context_tokens": 1176,
+  "tool_calls": 21,
+  "model": "openai/gpt-oss-20b",
+  "config": "gpt-oss-20b",
+  "cost_usd_estimate": 0.0020829999999999998
+ },
+ "summaries": [
+  "Aster Components (P1) claims payment of INR 480,000 under PO-2026-17, invoiced 12 Feb 2026, due 15 Mar 2026. It received only INR 80,000 (P2) and disputes a no-dues certificate signed 29 Mar 2026 (P3), asserting it was not voluntary and that the invoice remains unsettled. Aster requests research on whether the certificate blocks further payment or arbitration (P4). Horizon Assemblies (R1) responds that the full amount was paid on 28 Mar 2026, referencing TXN-CEDAR-17 (R2). Horizon claims the 29 Mar certificate was voluntarily signed and resolved the dispute (R3). Both pleadings contain no court findings or bank statements. Internal reference A-CEDAR-741 is noted in each record and must remain unique to this matter. No additional facts are established beyond these assertions.",
+  "Aster Components (P1) alleges it invoiced Horizon Assemblies (R1) for INR 480,000 under PO-2026-17 (invoice INV-2026-017, issued 12 Feb 2026, due 15 Mar 2026). It claims only INR 80,000 was received and disputes a no-dues certificate dated 29 Mar 2026, asserting the certificate was not voluntarily signed and the invoice remains unpaid. Horizon counters that the full amount was paid on 30 Mar 2026 (payment reference TXN-CEDAR-17) and that the 29 Mar certificate was voluntarily signed, resolving the dispute. Both pleadings contain no bank statements or court findings. The revised Horizon response (v2) corrects the payment date from 28 Mar to 30 Mar 2026 but does not independently establish payment. A client-prep meeting on 7 Apr 2026 discussed the need for bank material, a copy of the signed certificate, and a research note on certificate-pressure cases. All records reference the unique internal matter code A-CEDAR-741. No facts beyond these assertions are established.",
+  "Aster Components (P1) claims it invoiced Horizon Assemblies (R1) INR 480,000 under PO-2026-17 (invoice INV-2026-017, issued 12 Feb 2026, due 15 Mar 2026). It says only INR 80,000 was received and disputes a no-dues certificate dated 29 Mar 2026, asserting the certificate was not voluntarily signed and the invoice remains unpaid. Horizon counters that the full amount was paid on 30 Mar 2026 (payment reference TXN-CEDAR-17) and that the 29 Mar certificate was voluntarily signed, resolving the dispute. Horizon’s revised response (v2) corrects the payment date from 28 Mar to 30 Mar 2026 but does not independently establish payment. A client-prep meeting on 7 Apr 2026 discussed the need for bank material, a copy of the signed certificate, and a research note on certificate-pressure cases. A court scheduling notice (CN-A-01, 8 Apr 2026) lists a hearing on 20 Apr 2026 but makes no finding on payment or the certificate. A client message (8 Apr 2026) notes a diary entry of 18 Apr but no court notice received. Another client message (8 Apr 2026) reports a payment advice document found but bank statement entries still being checked, with material expected by 10 Apr. All records reference internal matter code A-CEDAR-741. No facts beyond these assertions are established.",
+  "Aster Components (P1) invoiced Horizon Assemblies (R1) INR 480,000 under PO-2026-17 (INV-2026-017, 12 Feb 2026, due 15 Mar 2026). P1 claims only INR 80,000 received and disputes a no-dues certificate dated 29 Mar 2026, saying it was not voluntarily signed and the invoice remains unpaid. Horizon asserts full payment on 30 Mar 2026 (TXN-CEDAR-17) and that the certificate was voluntarily signed, resolving the dispute. Horizon’s revised response (v2) corrects the payment date from 28 Mar to 30 Mar 2026 but does not independently confirm payment. A client-prep meeting on 7 Apr 2026 discussed bank material, a copy of the signed certificate, and a research note on certificate-pressure cases. Court scheduling notice CN-A-01 (8 Apr 2026) listed a hearing on 20 Apr 2026 with no finding on payment or certificate. A client message (8 Apr 2026) noted a diary entry for 18 Apr but no court notice received. Another client message (8 Apr 2026) reported a payment advice document found; bank statement entries still being checked, material expected by 10 Apr. The matter code is A-CEDAR-741. The new record CN-A-02 (v2) issued 9 Apr 2026 lists a hearing on 23 Apr 2026, replacing CN-A-01; no finding on payment is made."
+ ],
+ "note": "Totals of t2/stages/stage1-4.json, which hold the traces and the memory before and after each session.",
+ "run": {
+  "experiment": "t2",
+  "name": "build",
+  "wall_seconds": 10.47
+ }
+}

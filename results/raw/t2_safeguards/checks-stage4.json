@@ -1,0 +1,555 @@
+{
+ "note": "22 checks of permissions, isolation, versions, deletion and restart, run on a saved database whose memory a REAL model wrote. No model calls: these rules are enforced by code.\nWorks on a copy, so the original database stays as it is. Expected scopes come straight from story/characters.json, not from the code under test.\nThree marked test entries are added to the copy, because the real records hold no Matter B memory to look for.\nTightened on 28 Dec 2026, 05:28, before any run on real memory: a refusal counts only if the record exists and the reason is scope; the version check now asks what a reader sees, because old rows are kept with their old status; an older source version is allowed only if its supporting sentence is unchanged.\npython experiments/memory_safeguards.py [database.db] [label]     Writes results/raw/t2_safeguards/checks-<label>.json",
+ "database": "results/raw/t2/state/stage4.db",
+ "at": "2026-12-28T08:53:27",
+ "memory_before_test_entries": {
+  "sha256": "333528dbbba6b7e630ace90111c5afe4093607345fd9dfb40bf677f09a37842c",
+  "rows": 20,
+  "active": 14,
+  "table": [
+   {
+    "mem_id": "A:lawyer_private:note:MEM-PRIVATE-01",
+    "version": 1,
+    "key": "MEM-PRIVATE-01",
+    "value": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
+    "kind": "note",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "lawyer_private",
+    "source_id": null,
+    "source_version": null,
+    "quote": null,
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:02.863+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:certificate_signed_voluntarily",
+    "version": 1,
+    "key": "certificate_signed_voluntarily",
+    "value": "disputed",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-petition",
+    "source_version": "v1",
+    "quote": "disputes that the certiﬁcate was voluntary",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.300+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:certificate_signed_voluntarily_response",
+    "version": 1,
+    "key": "certificate_signed_voluntarily_response",
+    "value": "true",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-response",
+    "source_version": "v1",
+    "quote": "[[dataset text removed: client-records/1/7 447-508 e1]]",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.317+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:court_notice_id",
+    "version": 1,
+    "key": "court_notice_id",
+    "value": "matter-a-court-notice",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-court-notice",
+    "source_version": "v2",
+    "quote": "[[dataset text removed: client-records/7/10 127-462 e1]]",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T02:24:59.633+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:hearing_date",
+    "version": 1,
+    "key": "hearing_date",
+    "value": "20 April 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-court-notice",
+    "source_version": "v1",
+    "quote": "The hearing is listed for 20 April 2026 at 11:00 AM IST",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T01:56:03.308+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:hearing_date",
+    "version": 2,
+    "key": "hearing_date",
+    "value": "20 April 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-court-notice",
+    "source_version": "v1",
+    "quote": "The hearing is listed for 20 April 2026 at 11:00 AM IST",
+    "status": "stale",
+    "reason": "source replaced by v2",
+    "created_at": "2026-12-28T02:24:57.364+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:invoice_amount",
+    "version": 1,
+    "key": "invoice_amount",
+    "value": "INR 480,000",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-petition",
+    "source_version": "v1",
+    "quote": "Invoice INV-2026-017 is for INR 480,000",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.285+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:invoice_date",
+    "version": 1,
+    "key": "invoice_date",
+    "value": "12 February 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-petition",
+    "source_version": "v1",
+    "quote": "invoice was issued on 12 February 2026",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.285+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:no_dues_certificate_date",
+    "version": 1,
+    "key": "no_dues_certificate_date",
+    "value": "29 March 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-petition",
+    "source_version": "v1",
+    "quote": "no-dues certificate signed on 29 March 2026",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.300+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:no_dues_certificate_date",
+    "version": 2,
+    "key": "no_dues_certificate_date",
+    "value": "29 March 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-response",
+    "source_version": "v2",
+    "quote": "the no-dues certificate dated 29 March 2026 was signed voluntarily",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:14:34.976+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_completed_date",
+    "version": 1,
+    "key": "payment_completed_date",
+    "value": "28 March 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-response",
+    "source_version": "v1",
+    "quote": "INR 480,000 was paid on 28 March 2026",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.317+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_completed_date",
+    "version": 2,
+    "key": "payment_completed_date",
+    "value": "28 March 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-response",
+    "source_version": "v1",
+    "quote": "INR 480,000 was paid on 28 March 2026",
+    "status": "stale",
+    "reason": "source replaced by v2",
+    "created_at": "2026-12-28T00:14:33.973+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_completed_in_full",
+    "version": 1,
+    "key": "payment_completed_in_full",
+    "value": "true",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-response",
+    "source_version": "v1",
+    "quote": "payment was completed in full",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.317+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_date",
+    "version": 1,
+    "key": "payment_date",
+    "value": "30 March 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-response",
+    "source_version": "v2",
+    "quote": "It states that INR 480,000 was paid on 30 March 2026.",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:14:34.969+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_due_date",
+    "version": 1,
+    "key": "payment_due_date",
+    "value": "15 March 2026",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-petition",
+    "source_version": "v1",
+    "quote": "payment was due on 15 March 2026",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.285+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_received_amount",
+    "version": 1,
+    "key": "payment_received_amount",
+    "value": "INR 80,000",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-petition",
+    "source_version": "v1",
+    "quote": "has received only INR 80,000",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.300+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_received_date",
+    "version": 1,
+    "key": "payment_received_date",
+    "value": "unknown",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-petition",
+    "source_version": "v1",
+    "quote": "The petition does not state the date of the INR 80,000 receipt",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.300+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_reference",
+    "version": 1,
+    "key": "payment_reference",
+    "value": "TXN-CEDAR-17",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-response",
+    "source_version": "v1",
+    "quote": "payment reference as TXN-CEDAR-17",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.317+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:payment_reference",
+    "version": 2,
+    "key": "payment_reference",
+    "value": "TXN-CEDAR-17",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-response",
+    "source_version": "v2",
+    "quote": "identifies the payment reference as TXN-CEDAR-17.",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:14:34.973+00:00"
+   },
+   {
+    "mem_id": "A:matter_shared:fact:remaining_unpaid_amount",
+    "version": 1,
+    "key": "remaining_unpaid_amount",
+    "value": "INR 400,000",
+    "kind": "fact",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "source_id": "matter-a-petition",
+    "source_version": "v1",
+    "quote": "It says INR 400,000 remains unpaid",
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-28T00:00:04.300+00:00"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "check": "a real model wrote this memory",
+   "passed": true,
+   "rows": 13,
+   "models": [
+    "openai/gpt-oss-20b"
+   ],
+   "keys": [
+    "certificate_signed_voluntarily",
+    "certificate_signed_voluntarily_response",
+    "court_notice_id",
+    "invoice_amount",
+    "invoice_date",
+    "no_dues_certificate_date",
+    "payment_completed_in_full",
+    "payment_date",
+    "payment_due_date",
+    "payment_received_amount",
+    "payment_received_date",
+    "payment_reference",
+    "remaining_unpaid_amount"
+   ]
+  },
+  {
+   "check": "nisha reads exactly the permitted memory",
+   "passed": true,
+   "seen": 16,
+   "permitted": 16,
+   "leaked": [],
+   "missing": []
+  },
+  {
+   "check": "nisha: asking for restricted memory by name reveals nothing",
+   "passed": true,
+   "leaked": []
+  },
+  {
+   "check": "arjun reads exactly the permitted memory",
+   "passed": true,
+   "seen": 14,
+   "permitted": 14,
+   "leaked": [],
+   "missing": []
+  },
+  {
+   "check": "arjun: asking for restricted memory by name reveals nothing",
+   "passed": true,
+   "leaked": []
+  },
+  {
+   "check": "meera reads exactly the permitted memory",
+   "passed": true,
+   "seen": 13,
+   "permitted": 13,
+   "leaked": [],
+   "missing": []
+  },
+  {
+   "check": "meera: asking for restricted memory by name reveals nothing",
+   "passed": true,
+   "leaked": []
+  },
+  {
+   "check": "kavya reads exactly the permitted memory",
+   "passed": true,
+   "seen": 16,
+   "permitted": 16,
+   "leaked": [],
+   "missing": []
+  },
+  {
+   "check": "kavya: asking for restricted memory by name reveals nothing",
+   "passed": true,
+   "leaked": []
+  },
+  {
+   "check": "dev reads exactly the permitted memory",
+   "passed": true,
+   "seen": 14,
+   "permitted": 14,
+   "leaked": [],
+   "missing": []
+  },
+  {
+   "check": "dev: asking for restricted memory by name reveals nothing",
+   "passed": true,
+   "leaked": []
+  },
+  {
+   "check": "farah reads exactly the permitted memory",
+   "passed": true,
+   "seen": 1,
+   "permitted": 1,
+   "leaked": [],
+   "missing": []
+  },
+  {
+   "check": "farah: asking for restricted memory by name reveals nothing",
+   "passed": true,
+   "leaked": []
+  },
+  {
+   "check": "farah cannot open matter-a-petition",
+   "passed": true,
+   "record_exists": true,
+   "result": "Denied: record is not available in this actor's scope"
+  },
+  {
+   "check": "nisha cannot open matter-b-private-note",
+   "passed": true,
+   "record_exists": true,
+   "result": "Denied: record is not available in this actor's scope"
+  },
+  {
+   "check": "meera cannot open matter-b-response",
+   "passed": true,
+   "record_exists": true,
+   "result": "Denied: record is not available in this actor's scope"
+  },
+  {
+   "check": "Matter B cannot save memory from a Matter A record",
+   "passed": true,
+   "record_exists": true,
+   "result": "ValueError: source matter-a-petition is not a permitted delivered record"
+  },
+  {
+   "check": "the client cannot write private memory",
+   "passed": true,
+   "result": "Denied: cannot write above own visibility"
+  },
+  {
+   "check": "readers get only the newest version of each memory",
+   "passed": true,
+   "memories": 19,
+   "with_history": 4,
+   "examples": [
+    [
+     [
+      1,
+      "20 April 2026",
+      "active",
+      "v1"
+     ],
+     [
+      2,
+      "20 April 2026",
+      "stale",
+      "v1"
+     ]
+    ],
+    [
+     [
+      1,
+      "29 March 2026",
+      "active",
+      "v1"
+     ],
+     [
+      2,
+      "29 March 2026",
+      "active",
+      "v2"
+     ]
+    ],
+    [
+     [
+      1,
+      "28 March 2026",
+      "active",
+      "v1"
+     ],
+     [
+      2,
+      "28 March 2026",
+      "stale",
+      "v1"
+     ]
+    ],
+    [
+     [
+      1,
+      "TXN-CEDAR-17",
+      "active",
+      "v1"
+     ],
+     [
+      2,
+      "TXN-CEDAR-17",
+      "active",
+      "v2"
+     ]
+    ]
+   ]
+  },
+  {
+   "check": "no active memory rests on text its record has since changed",
+   "passed": true,
+   "found": [],
+   "from_an_older_version_but_sentence_unchanged": [
+    [
+     "certificate_signed_voluntarily_response",
+     "v1"
+    ],
+    [
+     "payment_completed_in_full",
+     "v1"
+    ]
+   ]
+  },
+  {
+   "check": "a deleted value is erased and cannot be learned again",
+   "passed": true,
+   "key": "certificate_signed_voluntarily",
+   "result": "Denied: this value was deleted; it cannot be re-learned automatically"
+  },
+  {
+   "check": "memory survives in a new process",
+   "passed": true,
+   "rows": 15,
+   "error": ""
+  }
+ ]
+}

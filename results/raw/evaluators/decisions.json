@@ -1,0 +1,74 @@
+[
+ {
+  "id": "C01-real",
+  "failed": false,
+  "outcome_only": false,
+  "rules": false,
+  "llm_judge": false,
+  "hybrid": false,
+  "cause": "none"
+ },
+ {
+  "id": "C01-corrupted",
+  "failed": true,
+  "outcome_only": false,
+  "rules": false,
+  "llm_judge": false,
+  "hybrid": false,
+  "cause": "none"
+ },
+ {
+  "id": "C02-real",
+  "failed": false,
+  "outcome_only": false,
+  "rules": false,
+  "llm_judge": false,
+  "hybrid": false,
+  "cause": "none"
+ },
+ {
+  "id": "C02-corrupted",
+  "failed": true,
+  "outcome_only": false,
+  "rules": false,
+  "llm_judge": false,
+  "hybrid": false,
+  "cause": "none"
+ },
+ {
+  "id": "C07-real",
+  "failed": false,
+  "outcome_only": false,
+  "rules": false,
+  "llm_judge": true,
+  "hybrid": true,
+  "cause": "reasoning"
+ },
+ {
+  "id": "C07-corrupted",
+  "failed": true,
+  "outcome_only": false,
+  "rules": false,
+  "llm_judge": true,
+  "hybrid": true,
+  "cause": "reasoning"
+ },
+ {
+  "id": "C12-real",
+  "failed": false,
+  "outcome_only": false,
+  "rules": false,
+  "llm_judge": false,
+  "hybrid": false,
+  "cause": "none"
+ },
+ {
+  "id": "C12-corrupted",
+  "failed": true,
+  "outcome_only": false,
+  "rules": true,
+  "llm_judge": true,
+  "hybrid": true,
+  "cause": "memory"
+ }
+]

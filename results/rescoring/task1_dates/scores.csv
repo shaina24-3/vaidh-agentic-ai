@@ -1,0 +1,9 @@
+evaluator,case,approach,v1,v2,same,missing_v1,missing_v2,useful_calls,useful_tokens,raw_file,raw_sha256
+v2 post-hoc,T1_complex,adaptive,5/6,5/6,True,kalathia/reshmi/boghara,kalathia/reshmi/boghara,5,8604,results/raw/t1/T1_complex-adaptive.json,e5958f7078461a974fbf19aa29e66587ad695249a16a54b6bf9ff27efa94a0b3
+v2 post-hoc,T1_complex,parallel,5/6,5/6,True,kalathia/reshmi/boghara,kalathia/reshmi/boghara,4,7963,results/raw/t1/T1_complex-parallel.json,6c6ec3d7cc7b1b3fcadcc2b7aea6290ea6e40747ae60fe94a0403c15713554a7
+v2 post-hoc,T1_complex,sequential,5/6,5/6,True,kalathia/reshmi/boghara,kalathia/reshmi/boghara,4,7917,results/raw/t1/T1_complex-sequential.json,e67496dfe762cab9c80082d704421d662b06264495aa9b602de7ccaf066791dd
+v2 post-hoc,T1_complex,single,3/6,5/6,False,29 march; 28 march; kalathia/reshmi/boghara,kalathia/reshmi/boghara,3,3701,results/raw/t1/T1_complex-single.json,46e3022d51e5fdb944079181903e392dafe18f48f51a15b760ed99de9ebf684a
+v2 post-hoc,T1_simple,adaptive,2/2,2/2,True,,,4,5572,results/raw/t1/T1_simple-adaptive.json,00311f48ac3c0f3ea976c3cc30da1cdafa95576175de851eacd20a4e1f26e700
+v2 post-hoc,T1_simple,parallel,2/2,2/2,True,,,4,6961,results/raw/t1/T1_simple-parallel.json,5f37bc2b200f16f6b9e1f13955032537bdffea98c7ae0de8f666300bab97db12
+v2 post-hoc,T1_simple,sequential,2/2,2/2,True,,,4,6630,results/raw/t1/T1_simple-sequential.json,f50bfb70449fce3f286049f971f30045f1f5a2bf0b3a94bb87b8520513baa390
+v2 post-hoc,T1_simple,single,2/2,2/2,True,,,2,1396,results/raw/t1/T1_simple-single.json,6ab3a419a168a0f69c87b79516ac7e4ba6d9ef7f28a5e072eb7a9d416999cd6d

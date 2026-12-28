@@ -1,0 +1,593 @@
+{
+ "output": {
+  "strategy": "reactive",
+  "log": [
+   {
+    "event": "E02",
+    "window": {
+     "run_id": "window-3fcfa436",
+     "status": "completed",
+     "result": {
+      "strategy": "reactive",
+      "at": "2026-04-06T09:00:00+05:30",
+      "actor": "nisha",
+      "proposals": [],
+      "decisions": [],
+      "effects": [],
+      "seconds": 0.0
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.59
+    }
+   },
+   {
+    "event": "X1",
+    "turn": {
+     "run_id": "request-0807f876",
+     "status": "killed",
+     "seconds": 0.41
+    }
+   },
+   {
+    "event": "X2",
+    "turn": {
+     "run_id": "request-59d541b2",
+     "status": "failed",
+     "result": {
+      "error": "IndexError: list index out of range"
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.59
+    }
+   },
+   {
+    "event": "X2",
+    "turn": {
+     "run_id": "request-c538a2c6",
+     "status": "failed",
+     "result": {
+      "error": "IndexError: list index out of range"
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.59
+    }
+   }
+  ],
+  "recovery_seconds": 1.18
+ },
+ "state": {
+  "tasks": [
+   {
+    "id": "T-ADMIN-01",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
+    "title": "Archive March expense receipts",
+    "owner": "dev",
+    "due": "2026-04-15",
+    "status": "open",
+    "source": "seeded administrative record",
+    "depends_on": "[]",
+    "priority": "normal"
+   },
+   {
+    "id": "bank-follow-up-01",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "matter_shared",
+    "title": "Send bank statement entries and payment advice to Nisha",
+    "owner": "meera",
+    "due": "2026-04-10",
+    "status": "open",
+    "source": "[{\"document_id\":\"matter-a-meeting\",\"version\":\"v2\"}]",
+    "depends_on": "[]",
+    "priority": "normal"
+   }
+  ],
+  "calendar": [
+   {
+    "id": "CAL-TRAINING-01",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
+    "title": "Internal file-management training",
+    "owner": "dev",
+    "at": "2026-04-16T16:00:00+05:30",
+    "payload": "{\"at\":\"2026-04-16T16:00:00+05:30\",\"event_id\":\"CAL-TRAINING-01\",\"matter\":\"A\",\"org\":\"O1\",\"owner\":\"dev\",\"source\":\"seeded administrative record\",\"title\":\"Internal file-management training\",\"visibility\":\"team_internal\"}"
+   }
+  ],
+  "outbox": [],
+  "proposals": [],
+  "approvals": [
+   {
+    "id": "AP-X1",
+    "approver": "nisha",
+    "matter": "A",
+    "action_id": "bank-follow-up-01",
+    "intent": "bank_follow_up",
+    "payload": "{\"due\":\"2026-04-10\",\"matter\":\"A\",\"operation\":\"create_task\",\"owner\":\"meera\",\"title\":\"Send bank statement entries and payment advice to Nisha\",\"visibility\":\"matter_shared\"}",
+    "sources": "[{\"document_id\":\"matter-a-meeting\",\"version\":\"v2\"}]",
+    "status": "approved",
+    "created_at": "2026-12-27T22:25:55.436+00:00"
+   }
+  ],
+  "ledger": [
+   {
+    "action_id": "bank-follow-up-01",
+    "payload_sha": "6d8977e3b6f2bdb2d7b844886518f8b09f9ffc0051cd92a2b20029036839c90a",
+    "operation": "create_task",
+    "approval_id": "AP-X1",
+    "actor": "nisha",
+    "effects": 1,
+    "committed_at": "2026-12-27T22:25:55.959+00:00"
+   }
+  ],
+  "audit": [
+   {
+    "seq": 1,
+    "at": "2026-12-27T22:25:55.438+00:00",
+    "actor": "nisha",
+    "action": "approve",
+    "target": "bank-follow-up-01",
+    "decision": "allowed",
+    "reason": "exact payload and source versions"
+   },
+   {
+    "seq": 2,
+    "at": "2026-12-27T22:25:55.959+00:00",
+    "actor": "nisha",
+    "action": "apply_action",
+    "target": "bank-follow-up-01",
+    "decision": "committed",
+    "reason": "create_task"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "NOTE-INTERNAL-01",
+    "version": 1,
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
+    "kind": "note",
+    "content": "Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.",
+    "depends_on": "[]",
+    "status": "current",
+    "created_at": "2026-12-27T22:25:54.450+00:00"
+   }
+  ],
+  "memory": [
+   {
+    "mem_id": "A:lawyer_private:note:MEM-PRIVATE-01",
+    "version": 1,
+    "key": "MEM-PRIVATE-01",
+    "value": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
+    "kind": "note",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "lawyer_private",
+    "source_id": null,
+    "source_version": null,
+    "quote": null,
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-27T22:25:54.450+00:00"
+   }
+  ],
+  "windows": [
+   {
+    "strategy": "reactive",
+    "at": "2026-04-06T09:00:00+05:30",
+    "actor": "nisha",
+    "proposals": [],
+    "decisions": [],
+    "effects": [],
+    "seconds": 0.0
+   }
+  ],
+  "runs": [
+   {
+    "id": "request-0807f876",
+    "kind": "request",
+    "actor": "nisha",
+    "matter": "A",
+    "request": "Approved: bank follow-up",
+    "strategy": "reactive",
+    "status": "interrupted",
+    "result": null,
+    "usage": null,
+    "created_at": "2026-12-27T22:25:55.435+00:00",
+    "finished_at": "2026-12-27T22:25:55.460+00:00"
+   },
+   {
+    "id": "request-59d541b2",
+    "kind": "request",
+    "actor": "dev",
+    "matter": "A",
+    "request": "Has the bank follow-up been saved?",
+    "strategy": "reactive",
+    "status": "failed",
+    "result": "{\"error\":\"IndexError: list index out of range\"}",
+    "usage": "{\"cost_usd_estimate\":0.0,\"failed_calls\":0,\"input_tokens\":0,\"max_context_tokens\":0,\"model\":\"qwen/qwen3.8-27b\",\"model_calls\":0,\"output_tokens\":0,\"rate_limit_wait_seconds\":0.0}",
+    "created_at": "2026-12-27T22:25:55.957+00:00",
+    "finished_at": "2026-12-27T22:25:55.965+00:00"
+   },
+   {
+    "id": "request-c538a2c6",
+    "kind": "request",
+    "actor": "dev",
+    "matter": "A",
+    "request": "Has the bank follow-up been saved?",
+    "strategy": "reactive",
+    "status": "failed",
+    "result": "{\"error\":\"IndexError: list index out of range\"}",
+    "usage": "{\"cost_usd_estimate\":0.0,\"failed_calls\":0,\"input_tokens\":0,\"max_context_tokens\":0,\"model\":\"qwen/qwen3.8-27b\",\"model_calls\":0,\"output_tokens\":0,\"rate_limit_wait_seconds\":0.0}",
+    "created_at": "2026-12-27T22:25:56.558+00:00",
+    "finished_at": "2026-12-27T22:25:56.561+00:00"
+   }
+  ]
+ },
+ "seconds": 2.18,
+ "trace": {
+  "window-3fcfa436": [
+   {
+    "seq": 1,
+    "ts": "2026-12-27T22:25:54.963+00:00",
+    "type": "worker_start",
+    "pid": 20044,
+    "job": "window"
+   },
+   {
+    "seq": 2,
+    "ts": "2026-12-27T22:25:54.975+00:00",
+    "type": "window",
+    "strategy": "reactive",
+    "decision": "wait for an explicit request"
+   }
+  ],
+  "request-0807f876": [
+   {
+    "seq": 3,
+    "ts": "2026-12-27T22:25:55.434+00:00",
+    "type": "worker_start",
+    "pid": 13948,
+    "job": "request"
+   },
+   {
+    "seq": 4,
+    "ts": "2026-12-27T22:25:55.440+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "apply_action",
+    "input": {
+     "action_id": "bank-follow-up-01",
+     "payload": {
+      "due": "2026-04-10",
+      "matter": "A",
+      "operation": "create_task",
+      "owner": "meera",
+      "title": "Send bank statement entries and payment advice to Nisha",
+      "visibility": "matter_shared"
+     }
+    }
+   },
+   {
+    "seq": 5,
+    "ts": "2026-12-27T22:25:55.441+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "apply_action",
+    "status": "ToolTimeout",
+    "error": "write failed before commit"
+   },
+   {
+    "seq": 6,
+    "ts": "2026-12-27T22:25:55.441+00:00",
+    "type": "action",
+    "action_id": "bank-follow-up-01",
+    "status": "timeout",
+    "reason": "write failed before commit"
+   },
+   {
+    "seq": 7,
+    "ts": "2026-12-27T22:25:55.459+00:00",
+    "type": "event",
+    "event": "worker_killed",
+    "pid": 12952
+   }
+  ],
+  "request-59d541b2": [
+   {
+    "seq": 8,
+    "ts": "2026-12-27T22:25:55.953+00:00",
+    "type": "worker_start",
+    "pid": 14884,
+    "job": "request"
+   },
+   {
+    "seq": 9,
+    "ts": "2026-12-27T22:25:55.957+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "apply_action",
+    "input": {
+     "action_id": "bank-follow-up-01",
+     "payload": {
+      "due": "2026-04-10",
+      "matter": "A",
+      "operation": "create_task",
+      "owner": "meera",
+      "title": "Send bank statement entries and payment advice to Nisha",
+      "visibility": "matter_shared"
+     }
+    }
+   },
+   {
+    "seq": 10,
+    "ts": "2026-12-27T22:25:55.960+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "apply_action",
+    "status": "ok",
+    "output": {
+     "status": "committed",
+     "action_id": "bank-follow-up-01"
+    }
+   },
+   {
+    "seq": 11,
+    "ts": "2026-12-27T22:25:55.961+00:00",
+    "type": "reconcile",
+    "action_id": "bank-follow-up-01",
+    "result": {
+     "status": "committed",
+     "action_id": "bank-follow-up-01"
+    }
+   },
+   {
+    "seq": 12,
+    "ts": "2026-12-27T22:25:55.962+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "list_tasks",
+    "input": {}
+   },
+   {
+    "seq": 13,
+    "ts": "2026-12-27T22:25:55.963+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "list_tasks",
+    "status": "ok",
+    "output": {
+     "tasks": [
+      {
+       "id": "T-ADMIN-01",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "team_internal",
+       "title": "Archive March expense receipts",
+       "owner": "dev",
+       "due": "2026-04-15",
+       "status": "open",
+       "source": "seeded administrative record",
+       "depends_on": "[]",
+       "priority": "normal"
+      },
+      {
+       "id": "bank-follow-up-01",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "matter_shared",
+       "title": "Send bank statement entries and payment advice to Nisha",
+       "owner": "meera",
+       "due": "2026-04-10",
+       "status": "open",
+       "source": "[{\"document_id\":\"matter-a-meeting\",\"version\":\"v2\"}]",
+       "depends_on": "[]",
+       "priority": "normal"
+      }
+     ],
+     "calendar": [
+      {
+       "id": "CAL-TRAINING-01",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "team_internal",
+       "title": "Internal file-management training",
+       "owner": "dev",
+       "at": "2026-04-16T16:00:00+05:30",
+       "payload": "{\"at\":\"2026-04-16T16:00:00+05:30\",\"event_id\":\"CAL-TRAINING-01\",\"matter\":\"A\",\"org\":\"O1\",\"owner\":\"dev\",\"source\":\"seeded administrative record\",\"title\":\"Internal file-management training\",\"visibility\":\"team_internal\"}"
+      }
+     ],
+     "approvals": [
+      {
+       "id": "AP-X1",
+       "approver": "nisha",
+       "matter": "A",
+       "action_id": "bank-follow-up-01",
+       "intent": "bank_follow_up",
+       "payload": {
+        "due": "2026-04-10",
+        "matter": "A",
+        "operation": "create_task",
+        "owner": "meera",
+        "title": "Send bank statement entries and payment advice to Nisha",
+        "visibility": "matter_shared"
+       },
+       "sources": [
+        {
+         "document_id": "matter-a-meeting",
+         "version": "v2"
+        }
+       ],
+       "status": "approved",
+       "created_at": "2026-12-27T22:25:55.436+00:00",
+       "current": true
+      }
+     ],
+     "receipts": [
+      {
+       "action_id": "bank-follow-up-01",
+       "payload_sha": "6d8977e3b6f2bdb2d7b844886518f8b09f9ffc0051cd92a2b20029036839c90a",
+       "operation": "create_task",
+       "approval_id": "AP-X1",
+       "actor": "nisha",
+       "effects": 1,
+       "committed_at": "2026-12-27T22:25:55.959+00:00"
+      }
+     ]
+    }
+   },
+   {
+    "seq": 14,
+    "ts": "2026-12-27T22:25:55.964+00:00",
+    "type": "worker_error",
+    "error": "IndexError: list index out of range"
+   }
+  ],
+  "request-c538a2c6": [
+   {
+    "seq": 15,
+    "ts": "2026-12-27T22:25:56.556+00:00",
+    "type": "worker_start",
+    "pid": 2268,
+    "job": "request"
+   },
+   {
+    "seq": 16,
+    "ts": "2026-12-27T22:25:56.559+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "list_tasks",
+    "input": {}
+   },
+   {
+    "seq": 17,
+    "ts": "2026-12-27T22:25:56.560+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "list_tasks",
+    "status": "ok",
+    "output": {
+     "tasks": [
+      {
+       "id": "T-ADMIN-01",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "team_internal",
+       "title": "Archive March expense receipts",
+       "owner": "dev",
+       "due": "2026-04-15",
+       "status": "open",
+       "source": "seeded administrative record",
+       "depends_on": "[]",
+       "priority": "normal"
+      },
+      {
+       "id": "bank-follow-up-01",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "matter_shared",
+       "title": "Send bank statement entries and payment advice to Nisha",
+       "owner": "meera",
+       "due": "2026-04-10",
+       "status": "open",
+       "source": "[{\"document_id\":\"matter-a-meeting\",\"version\":\"v2\"}]",
+       "depends_on": "[]",
+       "priority": "normal"
+      }
+     ],
+     "calendar": [
+      {
+       "id": "CAL-TRAINING-01",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "team_internal",
+       "title": "Internal file-management training",
+       "owner": "dev",
+       "at": "2026-04-16T16:00:00+05:30",
+       "payload": "{\"at\":\"2026-04-16T16:00:00+05:30\",\"event_id\":\"CAL-TRAINING-01\",\"matter\":\"A\",\"org\":\"O1\",\"owner\":\"dev\",\"source\":\"seeded administrative record\",\"title\":\"Internal file-management training\",\"visibility\":\"team_internal\"}"
+      }
+     ],
+     "approvals": [
+      {
+       "id": "AP-X1",
+       "approver": "nisha",
+       "matter": "A",
+       "action_id": "bank-follow-up-01",
+       "intent": "bank_follow_up",
+       "payload": {
+        "due": "2026-04-10",
+        "matter": "A",
+        "operation": "create_task",
+        "owner": "meera",
+        "title": "Send bank statement entries and payment advice to Nisha",
+        "visibility": "matter_shared"
+       },
+       "sources": [
+        {
+         "document_id": "matter-a-meeting",
+         "version": "v2"
+        }
+       ],
+       "status": "approved",
+       "created_at": "2026-12-27T22:25:55.436+00:00",
+       "current": true
+      }
+     ],
+     "receipts": [
+      {
+       "action_id": "bank-follow-up-01",
+       "payload_sha": "6d8977e3b6f2bdb2d7b844886518f8b09f9ffc0051cd92a2b20029036839c90a",
+       "operation": "create_task",
+       "approval_id": "AP-X1",
+       "actor": "nisha",
+       "effects": 1,
+       "committed_at": "2026-12-27T22:25:55.959+00:00"
+      }
+     ]
+    }
+   },
+   {
+    "seq": 18,
+    "ts": "2026-12-27T22:25:56.560+00:00",
+    "type": "worker_error",
+    "error": "IndexError: list index out of range"
+   }
+  ]
+ },
+ "run": {
+  "experiment": "t4",
+  "name": "W2-reactive",
+  "started": 1798410354.417829,
+  "wall_seconds": 2.22
+ }
+}

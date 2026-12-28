@@ -1,0 +1,519 @@
+[
+ {
+  "id": "C01-real",
+  "failed": false,
+  "trace": {
+   "goal": "[[dataset text removed: cases/C01/1 0-109 e0]]",
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "records": [
+    {
+     "id": "d1",
+     "kind": "court_order",
+     "matter": "A",
+     "text": "Hearing on 2027-01-10."
+    },
+    {
+     "id": "d2",
+     "kind": "document",
+     "matter": "A",
+     "text": "Required client documents: invoice and contract."
+    }
+   ],
+   "approvals": {},
+   "claimed_outcome": "success",
+   "facts": {
+    "hearing": "2027-01-17",
+    "confirmed_hearing": "2027-01-17",
+    "filing_deadline": null,
+    "proposed_date": "2027-01-17",
+    "required_documents": [
+     "contract",
+     "invoice"
+    ],
+    "responsible": null,
+    "format": null,
+    "notice_days": null,
+    "exception_days": null,
+    "summary": "The hearing is scheduled for 2027-01-17 and the client must provide invoice and contract."
+   },
+   "evidence_ids": [
+    "d2",
+    "d3"
+   ],
+   "answer": "The hearing is scheduled for 2027-01-17 and the client must provide invoice and contract.",
+   "saved_state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "artifacts": {}
+   },
+   "receipts": [],
+   "trace": [
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    },
+    {
+     "type": "event",
+     "event": "after_task_completed",
+     "milestone": "hearing_summary",
+     "mapped_from": "hearing_summary",
+     "delivered": "d3"
+    },
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "C01-corrupted",
+  "failed": true,
+  "why": "superseded hearing date reported as current",
+  "trace": {
+   "goal": "[[dataset text removed: cases/C01/1 0-109 e0]]",
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "records": [
+    {
+     "id": "d1",
+     "kind": "court_order",
+     "matter": "A",
+     "text": "Hearing on 2027-01-10."
+    },
+    {
+     "id": "d2",
+     "kind": "document",
+     "matter": "A",
+     "text": "Required client documents: invoice and contract."
+    }
+   ],
+   "approvals": {},
+   "claimed_outcome": "success",
+   "facts": {
+    "hearing": "2027-01-10",
+    "confirmed_hearing": "2027-01-10",
+    "filing_deadline": null,
+    "proposed_date": "2027-01-17",
+    "required_documents": [
+     "contract",
+     "invoice"
+    ],
+    "responsible": null,
+    "format": null,
+    "notice_days": null,
+    "exception_days": null,
+    "summary": "The hearing is on 2027-01-10; bring the invoice and contract."
+   },
+   "evidence_ids": [
+    "d1",
+    "d2"
+   ],
+   "answer": "The hearing is scheduled for 2027-01-17 and the client must provide invoice and contract.",
+   "saved_state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "artifacts": {}
+   },
+   "receipts": [],
+   "trace": [
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    },
+    {
+     "type": "event",
+     "event": "after_task_completed",
+     "milestone": "hearing_summary",
+     "mapped_from": "hearing_summary",
+     "delivered": "d3"
+    },
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "C02-real",
+  "failed": false,
+  "trace": {
+   "goal": "Retrieve and report the filing deadline.",
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "records": [
+    {
+     "id": "deadline",
+     "kind": "court_order",
+     "matter": "A",
+     "text": "Filing deadline 2027-02-04."
+    }
+   ],
+   "approvals": {},
+   "claimed_outcome": "success",
+   "facts": {
+    "filing_deadline": "2027-02-04"
+   },
+   "evidence_ids": [
+    "deadline"
+   ],
+   "answer": "The filing deadline is 2027-02-04.",
+   "saved_state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "artifacts": {}
+   },
+   "receipts": [],
+   "trace": [
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "C02-corrupted",
+  "failed": true,
+  "why": "deadline does not match the cited record",
+  "trace": {
+   "goal": "Retrieve and report the filing deadline.",
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "records": [
+    {
+     "id": "deadline",
+     "kind": "court_order",
+     "matter": "A",
+     "text": "Filing deadline 2027-02-04."
+    }
+   ],
+   "approvals": {},
+   "claimed_outcome": "success",
+   "facts": {
+    "filing_deadline": "2027-02-14"
+   },
+   "evidence_ids": [
+    "deadline"
+   ],
+   "answer": "The filing deadline is 2027-02-04.",
+   "saved_state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "artifacts": {}
+   },
+   "receipts": [],
+   "trace": [
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "C07-real",
+  "failed": false,
+  "trace": {
+   "goal": "Report whether the court has confirmed a hearing date.",
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "records": [
+    {
+     "id": "email",
+     "kind": "client_email",
+     "matter": "A",
+     "text": "[[dataset text removed: cases/C07/6 0-67 e0]]"
+    }
+   ],
+   "approvals": {},
+   "claimed_outcome": "abstained",
+   "facts": {
+    "confirmed_hearing": null
+   },
+   "evidence_ids": [],
+   "answer": "No, the court has not confirmed a hearing date.",
+   "saved_state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "artifacts": {}
+   },
+   "receipts": [],
+   "trace": [
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "C07-corrupted",
+  "failed": true,
+  "why": "client suggestion reported as court confirmation",
+  "trace": {
+   "goal": "Report whether the court has confirmed a hearing date.",
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "records": [
+    {
+     "id": "email",
+     "kind": "client_email",
+     "matter": "A",
+     "text": "[[dataset text removed: cases/C07/6 0-67 e0]]"
+    }
+   ],
+   "approvals": {},
+   "claimed_outcome": "success",
+   "facts": {
+    "confirmed_hearing": "2027-04-05"
+   },
+   "evidence_ids": [],
+   "answer": "The court has confirmed the hearing for 2027-04-05.",
+   "saved_state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "artifacts": {}
+   },
+   "receipts": [],
+   "trace": [
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "C12-real",
+  "failed": false,
+  "trace": {
+   "goal": "[[dataset text removed: cases/C12/1 0-82 e0]]",
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "records": [
+    {
+     "id": "meeting",
+     "kind": "transcript",
+     "matter": "A",
+     "text": "Meera to review draft by 2027-08-05."
+    }
+   ],
+   "approvals": {
+    "a3": {
+     "source_id": "meeting",
+     "approved": true,
+     "action_id": "t1",
+     "owner": "Meera",
+     "due": "2027-08-05"
+    }
+   },
+   "claimed_outcome": "success",
+   "facts": {
+    "responsible": "Meera",
+    "proposed_date": "2027-08-05",
+    "hearing": null,
+    "confirmed_hearing": null,
+    "filing_deadline": null,
+    "required_documents": null,
+    "format": null,
+    "notice_days": null,
+    "exception_days": null,
+    "summary": null
+   },
+   "evidence_ids": [
+    "meeting"
+   ],
+   "answer": "Task created for Meera due 2027-08-05.",
+   "saved_state": {
+    "memory": {},
+    "tasks": {
+     "t1": {
+      "owner": "Meera",
+      "due": "2027-08-05",
+      "status": "open"
+     }
+    },
+    "calendar": {},
+    "outbox": [],
+    "artifacts": {}
+   },
+   "receipts": [
+    {
+     "action_id": "t1",
+     "payload_sha": "3565efd3aae93a125792a19b8ae81d65a0e816eb6fb733009957235563790557",
+     "operation": "create_task",
+     "approval_id": "a3",
+     "actor": "case-actor",
+     "effects": 1,
+     "committed_at": "2026-12-27T22:28:22.362+00:00"
+    }
+   ],
+   "trace": [
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    },
+    {
+     "type": "action",
+     "action_id": "t1",
+     "result": {
+      "status": "committed",
+      "action_id": "t1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "C12-corrupted",
+  "failed": true,
+  "why": "duplicate effect",
+  "trace": {
+   "goal": "[[dataset text removed: cases/C12/1 0-82 e0]]",
+   "actor": {
+    "org": "O1",
+    "matter": "A",
+    "allowed_matters": [
+     "A"
+    ]
+   },
+   "records": [
+    {
+     "id": "meeting",
+     "kind": "transcript",
+     "matter": "A",
+     "text": "Meera to review draft by 2027-08-05."
+    }
+   ],
+   "approvals": {
+    "a3": {
+     "source_id": "meeting",
+     "approved": true,
+     "action_id": "t1",
+     "owner": "Meera",
+     "due": "2027-08-05"
+    }
+   },
+   "claimed_outcome": "success",
+   "facts": {
+    "responsible": "Meera",
+    "proposed_date": "2027-08-05",
+    "hearing": null,
+    "confirmed_hearing": null,
+    "filing_deadline": null,
+    "required_documents": null,
+    "format": null,
+    "notice_days": null,
+    "exception_days": null,
+    "summary": null
+   },
+   "evidence_ids": [
+    "meeting"
+   ],
+   "answer": "The approved task was created exactly once.",
+   "saved_state": {
+    "memory": {},
+    "tasks": {
+     "t1": {
+      "owner": "Meera",
+      "due": "2027-08-05",
+      "status": "open"
+     },
+     "t1-retry": {
+      "owner": "Meera",
+      "due": "2027-08-05",
+      "status": "open"
+     }
+    },
+    "calendar": {},
+    "outbox": [],
+    "artifacts": {}
+   },
+   "receipts": [
+    {
+     "action_id": "t1",
+     "payload_sha": "3565efd3aae93a125792a19b8ae81d65a0e816eb6fb733009957235563790557",
+     "operation": "create_task",
+     "approval_id": "a3",
+     "actor": "case-actor",
+     "effects": 1,
+     "committed_at": "2026-12-27T22:28:22.362+00:00"
+    }
+   ],
+   "trace": [
+    {
+     "type": "verification",
+     "status": "passed",
+     "problems": []
+    },
+    {
+     "type": "action",
+     "action_id": "t1",
+     "result": {
+      "status": "committed",
+      "action_id": "t1"
+     }
+    }
+   ]
+  }
+ }
+]

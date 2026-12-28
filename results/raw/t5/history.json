@@ -1,0 +1,31 @@
+{
+ "history": [
+  {
+   "version": "static",
+   "failed_checks": {
+    "dev_reserved": [],
+    "dev_partial": []
+   }
+  },
+  {
+   "version": "auto1",
+   "failed_checks": {
+    "dev_reserved": [],
+    "dev_partial": []
+   },
+   "regressions": [],
+   "decision": "reject; never made active"
+  },
+  {
+   "version": "degraded",
+   "failed_checks": {
+    "dev_reserved": [],
+    "dev_partial": []
+   },
+   "regressions": [],
+   "decision": "NOT caught: it scored no worse; it was never made active, so nothing was rolled back. See rollback_check.py"
+  }
+ ],
+ "frozen": "static",
+ "acceptance_rule": "fewer failed development checks and zero regressions"
+}

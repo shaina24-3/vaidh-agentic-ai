@@ -1,0 +1,3 @@
+{"note":"Acceptable capabilities per request, fixed before runs.",
+ "T1_simple":{"needed":["read_records|doc_intel"],"useful":["read_records","doc_intel","draft","memory"],"must":[["28 march"],["txn-cedar-17"]]},
+ "T1_complex":{"needed":["doc_intel","research","draft"],"useful":["read_records","doc_intel","research","draft","case_profile","memory"],"must":[["80,000","80000"],["480,000","480000"],["29 march"],["28 march"],["bank"],["kalathia","reshmi","boghara"]]}}

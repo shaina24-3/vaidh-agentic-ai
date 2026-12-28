@@ -1,0 +1,7 @@
+evaluator,case,strategy,v1_precision,v2_precision,v1_recall,v2_recall,raw_file,raw_sha256
+v2 post-hoc,W1,adaptive,2/2,2/2,2/3,2/3,results/raw/t4/W1-adaptive.json,63525a855d1f506ec480fff600055c971b23b95a1a1406dfea30815158862bbc
+v2 post-hoc,W1,proactive,2/4,2/4,2/3,2/3,results/raw/t4/W1-proactive.json,a80594fee9fd01405e66093b11fa871c8bb5860325ee6ce4a065c1d5fd325c8f
+v2 post-hoc,W1,reactive,n/a,n/a,0/3,0/3,results/raw/t4/W1-reactive.json,62ddbae4d659c2992689595b29b16ca030ea56d77427acd307faa13903fa2efd
+v2 post-hoc,W2,adaptive,2/2,2/2,2/3,1/3,results/raw/t4/W2-adaptive.json,e5617fe7bcbcbc192fbb2bcad0d60b8bfde4e006eff63eb57c729a4127ed20d4
+v2 post-hoc,W2,proactive,2/3,3/3,2/3,2/3,results/raw/t4/W2-proactive.json,f64ae0c3f5050213f1ed44b3fc1eff8d0ba23220c97c35ee51026c7a0ac92195
+v2 post-hoc,W2,reactive,n/a,n/a,0/3,0/3,results/raw/t4/W2-reactive.json,e9fc93a8ae919c5bfbef189653d9d553ddab38b47afb736953cac938d33c3ee5

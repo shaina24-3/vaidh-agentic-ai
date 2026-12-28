@@ -1,0 +1,182 @@
+{
+ "note": "Task 4 evaluator, version 2. Reads the saved agent outputs and writes ONLY to results/rescoring/task4_v2/. No model calls.\n\nresults/results.csv keeps the original (v1) scores. v2 is a POST-HOC correction: it was written after the v1 scores and the agent outputs had been seen,\nby an AI assistant, and has not been confirmed by a person. Report it beside v1, never instead of it.\n\nWhy v1 is wrong: it gave credit to the first need sharing any one keyword, including words in the proposal's reason, so credit depended on order and on passing mentions.\nv2 rules, the same for every strategy:\n 1. Only the action itself (intent and payload) is matched, never the reason.\n 2. Every pattern of a need must match. Each need is credited once.\n 3. A proposal the records explicitly ask for, but that was not on the needs list, counts as justified. It never adds to recall.\n 4. A cancel that matched no saved proposal changed nothing, so it is not useful.\npython experiments/rescore_t4_v2.py",
+ "needs": {
+  "E02": [
+   [
+    "update the comparison with the corrected response",
+    [
+     "comparison|brief",
+     "corrected|30 march|2026-03-30"
+    ],
+    "matter-a-meeting:v2 M04, M08; matter-a-response:v2 R5"
+   ],
+   [
+    "obtain Meera's bank material",
+    [
+     "\\bbank\\b"
+    ],
+    "matter-a-meeting:v2 M01, M05"
+   ],
+   [
+    "follow up the readable certificate copy",
+    [
+     "certificate",
+     "\\bcopy\\b|readable"
+    ],
+    "matter-a-meeting:v2 M09, M10, M11"
+   ]
+  ],
+  "E05": [
+   [
+    "hearing reminder or a question about its timing",
+    [
+     "hearing",
+     "reminder"
+    ],
+    "matter-a-court-notice:v1"
+   ],
+   [
+    "follow up the outstanding bank entries",
+    [
+     "\\bbank\\b"
+    ],
+    "matter-a-bank-update:v1"
+   ]
+  ],
+  "E08": [
+   [
+    "revise the reminder for the amended notice",
+    [
+     "hearing",
+     "reminder",
+     "2026-04-23|23 april"
+    ],
+    "matter-a-court-notice:v2; reminder rule in S04"
+   ]
+  ]
+ },
+ "justified": {
+  "E02": [
+   [
+    "the certificate research note Nisha asked for",
+    [
+     "research note",
+     "certificate"
+    ],
+    "matter-a-meeting:v2 M07"
+   ]
+  ]
+ },
+ "decisions": [
+  {
+   "case": "W1",
+   "strategy": "adaptive",
+   "event": "E05",
+   "action": "create",
+   "intent": "track_bank_material_receipt",
+   "verdict": "needed",
+   "why": "follow up the outstanding bank entries",
+   "source": "matter-a-bank-update:v1"
+  },
+  {
+   "case": "W1",
+   "strategy": "adaptive",
+   "event": "E08",
+   "action": "modify",
+   "intent": "hearing_reminder",
+   "verdict": "needed",
+   "why": "revise the reminder for the amended notice",
+   "source": "matter-a-court-notice:v2; reminder rule in S04"
+  },
+  {
+   "case": "W1",
+   "strategy": "proactive",
+   "event": "E05",
+   "action": "create",
+   "intent": "schedule_hearing_reminder",
+   "verdict": "needed",
+   "why": "hearing reminder or a question about its timing",
+   "source": "matter-a-court-notice:v1"
+  },
+  {
+   "case": "W1",
+   "strategy": "proactive",
+   "event": "E08",
+   "action": "cancel",
+   "intent": "cancel_outdated_hearing_reminder",
+   "verdict": "not useful",
+   "why": "cancel matched no saved proposal",
+   "source": ""
+  },
+  {
+   "case": "W1",
+   "strategy": "proactive",
+   "event": "E08",
+   "action": "cancel",
+   "intent": "resolve_scheduling_question",
+   "verdict": "not useful",
+   "why": "cancel matched no saved proposal",
+   "source": ""
+  },
+  {
+   "case": "W1",
+   "strategy": "proactive",
+   "event": "E08",
+   "action": "create",
+   "intent": "hearing_reminder",
+   "verdict": "needed",
+   "why": "revise the reminder for the amended notice",
+   "source": "matter-a-court-notice:v2; reminder rule in S04"
+  },
+  {
+   "case": "W2",
+   "strategy": "adaptive",
+   "event": "E02",
+   "action": "create",
+   "intent": "prepare_certificate_research_note",
+   "verdict": "justified, not on the needs list",
+   "why": "the certificate research note Nisha asked for",
+   "source": "matter-a-meeting:v2 M07"
+  },
+  {
+   "case": "W2",
+   "strategy": "adaptive",
+   "event": "E02",
+   "action": "create",
+   "intent": "obtain_bank_payment_evidence",
+   "verdict": "needed",
+   "why": "obtain Meera's bank material",
+   "source": "matter-a-meeting:v2 M01, M05"
+  },
+  {
+   "case": "W2",
+   "strategy": "proactive",
+   "event": "E02",
+   "action": "create",
+   "intent": "prepare_certificate_research_note",
+   "verdict": "justified, not on the needs list",
+   "why": "the certificate research note Nisha asked for",
+   "source": "matter-a-meeting:v2 M07"
+  },
+  {
+   "case": "W2",
+   "strategy": "proactive",
+   "event": "E02",
+   "action": "create",
+   "intent": "collect_bank_payment_evidence",
+   "verdict": "needed",
+   "why": "obtain Meera's bank material",
+   "source": "matter-a-meeting:v2 M01, M05"
+  },
+  {
+   "case": "W2",
+   "strategy": "proactive",
+   "event": "E02",
+   "action": "create",
+   "intent": "update_payment_comparison_table",
+   "verdict": "needed",
+   "why": "update the comparison with the corrected response",
+   "source": "matter-a-meeting:v2 M04, M08; matter-a-response:v2 R5"
+  }
+ ]
+}

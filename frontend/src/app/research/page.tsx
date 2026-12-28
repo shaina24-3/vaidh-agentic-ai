@@ -1,0 +1,17 @@
+"use client";
+import { useState } from "react";
+import { Any, useApi } from "@/lib/api";
+import { Badge, Button, Card, Empty, field, Load, Page, show } from "@/components/ui";
+const UNITS = ["metadata", "document_type", "ner", "citations", "rhetorical_roles", "extractive_summaries", "abstractive_summaries", "conclusions"];
+
+export default function Research() {
+  const [t, setT] = useState("Whether a disputed no-dues certificate prevents a further payment claim."); const [q, setQ] = useState(t); const [doc, setDoc] = useState<Any>(null); const [unit, setUnit] = useState("abstractive_summaries");
+  const plain = useApi<Any[]>(`/api/library/search?profile=plain&q=${encodeURIComponent(q)}`); const meta = useApi<Any[]>(`/api/library/search?profile=metadata&q=${encodeURIComponent(q)}`); const u = useApi(doc ? `/api/library/${doc.document_id}/unit/${unit}` : null); const c = useApi(doc ? `/api/library/${doc.document_id}/citations` : null);
+  const col = (name: string, r: Any) => <Card><h2 className="mb-3 text-lg font-semibold">{name}</h2><Load q={r}>{(h) => <ol className="space-y-4">{h.map((x: Any) => <li key={x.chunk_id} className="text-sm"><button onClick={() => setDoc(x)} className="cursor-pointer text-left font-medium text-wine hover:underline">{x.title}</button> <span className="text-xs text-soft tabular-nums">{x.score.toFixed(3)}</span><p className="line-clamp-3 text-soft">{x.text}</p></li>)}</ol>}</Load></Card>;
+  return <Page title="Legal research" sub="Search 230 public judgments with both supplied vector profiles side by side.">
+    <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (t.trim()) setQ(t.trim()); }}><input aria-label="Research question" className={field} value={t} maxLength={500} onChange={(e) => setT(e.target.value)} /><Button type="submit" busy={plain.loading || meta.loading}>Search</Button></form>
+    {doc && <Card><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold">{doc.title}</h2><Button variant="ghost" onClick={() => setDoc(null)}>Close</Button></div><div className="my-3 flex flex-wrap gap-1.5">{UNITS.map((x) => <button key={x} onClick={() => setUnit(x)} aria-pressed={x === unit} className={`cursor-pointer rounded-md px-2.5 py-1 text-xs ${x === unit ? "bg-navy text-white" : "border border-line hover:bg-paper"}`}>{x.replaceAll("_", " ")}</button>)}</div>
+      <div className="grid gap-6 lg:grid-cols-3"><div className="lg:col-span-2"><Badge tone="warn">Model-generated aid, not checked truth</Badge><Load q={u}>{(r) => r.data?.text ? <p className="mt-3 max-w-[72ch] whitespace-pre-wrap">{r.data.text}</p> : <pre className="mt-3 max-h-96 overflow-auto rounded-md bg-paper p-3 text-xs whitespace-pre-wrap">{show(r.data).slice(0, 12000)}</pre>}</Load></div>
+        <div><h3 className="mb-2 font-semibold">Authorities it cites</h3><Load q={c}>{(r) => <ul className="space-y-2 text-sm">{r.resolved.map((x: Any) => <li key={x.document_id}><button className="cursor-pointer text-left text-wine hover:underline" onClick={() => setDoc(x)}>{x.title}</button></li>)}{r.unresolved.slice(0, 12).map((x: Any) => <li key={x.cited_as} className="text-soft">{x.cited_as} (not in library)</li>)}{!r.resolved.length && !r.unresolved.length && <Empty>None extracted.</Empty>}</ul>}</Load></div></div></Card>}
+    <div className="grid gap-6 lg:grid-cols-2">{col("Plain profile", plain)}{col("Metadata profile", meta)}</div></Page>;
+}

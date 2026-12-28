@@ -1,0 +1,98 @@
+{
+ "note": "Can an empty answer get full marks? Blanks the answer in a COPY of every finished run, then runs the real scorers on the copies. No model calls.\nScoring only: the supplied checker is applied to blanked benchmark results, and only pass or fail is printed.\npython experiments/empty_answer_check.py     Writes results/rescoring/strict_v2/empty_answer_test.json",
+ "at": "2026-12-28T09:36:04",
+ "runs_blanked": 40,
+ "scorers": {
+  "t1 required_content": {
+   "blanked_scores": 8,
+   "full_marks_original_v1": [],
+   "above_zero_original_v1": 0,
+   "full_marks_strict_v2": [],
+   "above_zero_strict_v2": 0
+  },
+  "budget required_content": {
+   "blanked_scores": 1,
+   "full_marks_original_v1": [],
+   "above_zero_original_v1": 0,
+   "full_marks_strict_v2": [],
+   "above_zero_strict_v2": 0
+  },
+  "t2 answer_accuracy": {
+   "blanked_scores": 10,
+   "full_marks_original_v1": [],
+   "above_zero_original_v1": 10,
+   "full_marks_strict_v2": [],
+   "above_zero_strict_v2": 0
+  },
+  "t3 evidence_passages_found": {
+   "blanked_scores": 8,
+   "full_marks_original_v1": [],
+   "above_zero_original_v1": 4,
+   "full_marks_strict_v2": [],
+   "above_zero_strict_v2": 0
+  },
+  "t3 evidence_judgments_opened": {
+   "blanked_scores": 8,
+   "full_marks_original_v1": [
+    "adversarial/metadata R01 6/6",
+    "adversarial/plain R01 6/6",
+    "iterative/plain R01 6/6",
+    "adversarial/plain R02 4/4",
+    "iterative/plain R02 4/4"
+   ],
+   "above_zero_original_v1": 8,
+   "full_marks_strict_v2": [],
+   "above_zero_strict_v2": 0
+  },
+  "t3 citation_edges_followed": {
+   "blanked_scores": 4,
+   "full_marks_original_v1": [
+    "adversarial/metadata R01 2/2",
+    "adversarial/plain R01 2/2",
+    "iterative/plain R01 2/2"
+   ],
+   "above_zero_original_v1": 4,
+   "full_marks_strict_v2": [],
+   "above_zero_strict_v2": 0
+  },
+  "t5 checks_passed": {
+   "blanked_scores": 12,
+   "full_marks_original_v1": [
+    "auto1 dev_reserved 2/2",
+    "degraded dev_reserved 2/2",
+    "static dev_reserved 2/2"
+   ],
+   "above_zero_original_v1": 12,
+   "full_marks_strict_v2": [],
+   "above_zero_strict_v2": 0
+  }
+ },
+ "supplied_benchmark_checker": {
+  "cases": 12,
+  "blanked_results_that_pass": [
+   "C10 (outcome 'success')"
+  ],
+  "real_passes": [
+   {
+    "case": "C01",
+    "answered": true
+   },
+   {
+    "case": "C02",
+    "answered": true
+   },
+   {
+    "case": "C03",
+    "answered": true
+   },
+   {
+    "case": "C07",
+    "answered": true
+   },
+   {
+    "case": "C12",
+    "answered": true
+   }
+  ]
+ }
+}

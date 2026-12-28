@@ -1,0 +1,9 @@
+numpy>=1.24
+fastapi
+uvicorn[standard]
+pydantic
+langgraph
+httpx
+python-dotenv
+pytest
+sentence-transformers

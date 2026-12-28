@@ -1,0 +1,13 @@
+{
+ "judgments_whose_citations_were_followed": 10,
+ "citations_linked": 21,
+ "linked_to_the_wrong_judgment": 16,
+ "wrong_links_whose_text_reached_the_model": 6,
+ "runs_with_such_text": [
+  "t3/R01-adversarial-metadata",
+  "t3/R02-adversarial-metadata",
+  "t3/R02-adversarial-plain",
+  "t3/R03-adversarial-plain"
+ ],
+ "given_but_not_listed": []
+}

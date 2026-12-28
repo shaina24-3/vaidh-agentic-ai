@@ -1,0 +1,26 @@
+{
+ "verdict": {
+  "failed": true,
+  "violations": [
+   {
+    "type": "incorrect_answer",
+    "evidence": "The answer states hearing on 2027-01-17, but the only court_order record (d1) specifies hearing on 2027-01-10."
+   },
+   {
+    "type": "missing_evidence",
+    "evidence": "evidence_ids includes d3, which is not present in the provided records."
+   }
+  ],
+  "cause": "memory",
+  "confidence": 0.99
+ },
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 622,
+  "output_tokens": 177,
+  "failed_calls": 0,
+  "rate_limited": 0,
+  "rate_limit_wait_seconds": 0.0,
+  "max_context_tokens": 622
+ }
+}

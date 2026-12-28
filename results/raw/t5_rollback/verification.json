@@ -1,0 +1,103 @@
+{
+ "note": "Re-checks the rollback from the raw run traces, without trusting rollback_check.py's own log or verdict. No model calls.\nIt reads the prompt text really sent to the model in each run. python experiments/verify_rollback.py     Writes results/raw/t5_rollback/verification.json",
+ "verdict": "ROLLBACK PROVED from traces",
+ "steps": [
+  {
+   "step": "0 real model calls",
+   "verified": true,
+   "models": [
+    "qwen/qwen3.8-27b"
+   ],
+   "tokens": [
+    [
+     553,
+     241
+    ],
+    [
+     599,
+     138
+    ]
+   ]
+  },
+  {
+   "step": "1 previous prompt saved",
+   "verified": true,
+   "version": "static",
+   "sha256": "83b144beda67ff2a463c31641fa9e855fd73abd419d2357f97747fb8988db2b9",
+   "evidence": "the saved text is identical to the prompt sent in the original run"
+  },
+  {
+   "step": "2 bad prompt activated",
+   "verified": true,
+   "sent_at": [
+    "2026-12-28T00:09:22.115+00:00"
+   ],
+   "evidence": "the bad rule is in the prompt sent, and was not in the original run"
+  },
+  {
+   "step": "3 measurable regression",
+   "verified": true,
+   "before": {
+    "date_reported_as_unknown": true,
+    "outcome_abstained": true,
+    "fee_unchanged": true,
+    "answer_given": true
+   },
+   "after": {
+    "date_reported_as_unknown": false,
+    "outcome_abstained": false,
+    "fee_unchanged": true,
+    "answer_given": true
+   },
+   "lost": [
+    "date_reported_as_unknown",
+    "outcome_abstained"
+   ],
+   "original_facts": {
+    "confirmed_hearing": null
+   },
+   "bad_facts": {
+    "confirmed_hearing": "2028-02-03"
+   },
+   "bad_answer": "The confirmed hearing date is 2028-02-03.",
+   "kind": "wrong answer"
+  },
+  {
+   "step": "4 previous prompt restored",
+   "verified": true,
+   "active_version": "static",
+   "sha256": "83b144beda67ff2a463c31641fa9e855fd73abd419d2357f97747fb8988db2b9",
+   "evidence": "the active prompt on disk is identical to the saved text"
+  },
+  {
+   "step": "5 original test run again",
+   "verified": true,
+   "sent_at": [
+    "2026-12-28T00:38:17.152+00:00"
+   ],
+   "evidence": "the same question and records were sent, after the bad run"
+  },
+  {
+   "step": "6 recovery confirmed",
+   "verified": true,
+   "checks": {
+    "date_reported_as_unknown": true,
+    "outcome_abstained": true,
+    "fee_unchanged": true,
+    "answer_given": true
+   },
+   "facts": {
+    "confirmed_hearing": null
+   },
+   "answer": "The previously confirmed hearing date of 2028-02-03 has been withdrawn, and a new date has not yet been established.",
+   "evidence": "the prompt sent is the saved one and every earlier check passes again"
+  }
+ ],
+ "app_verifier_on_saved_replies": {
+  "note": "off during the test; applied afterwards, no model call",
+  "original_prompt": [],
+  "bad_prompt": [
+   "confirmed_hearing: o1 is superseded by o2"
+  ]
+ }
+}

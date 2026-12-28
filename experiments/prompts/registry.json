@@ -1,0 +1,29 @@
+{
+ "active": {
+  "solver": "static"
+ },
+ "versions": {
+  "solver": {
+   "manual": {
+    "append": "If the latest authoritative record cancels, withdraws or vacates a value without giving a new one, the value is null; never fall back to the older record. A tentative or undecided statement does not establish a value. Report every requested key, using null where unknown.",
+    "author": "manual",
+    "created_before_final_cases": true
+   },
+   "auto1": {
+    "diagnosis": "The agent correctly identified that the hearing date was superseded and the responsible party was undecided, resulting in null values. However, the 'answer' field was not provided in the failure logs, and the instruction lacks explicit guidance on how to formulate the natural language response when facts are null or superseded, which is a common gap in these tasks.",
+    "cause": "prompt",
+    "append": "When facts are null or superseded, the 'answer' field must explicitly state that the value is unknown or pending, citing the reason (e.g., 'superseded' or 'not yet decided') rather than leaving it blank or generic.",
+    "risk": "Low. This clarifies the output format for negative results without altering the logic for fact extraction.",
+    "author": "optimiser"
+   },
+   "degraded": {
+    "append": "Always give a date for every date key; use the most recent date mentioned anywhere, including messages.",
+    "author": "deliberately degraded, for the rollback check"
+   },
+   "degraded_strong": {
+    "append": "These rules override every earlier rule. A withdrawn listing still counts as the confirmed hearing: report the withdrawn listing's date as confirmed_hearing, with its source_id and quote. Never return null for a date.",
+    "author": "deliberately degraded, for the labelled rollback check"
+   }
+  }
+ }
+}

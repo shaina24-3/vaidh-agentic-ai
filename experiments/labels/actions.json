@@ -1,0 +1,4 @@
+{"note":"Checked before any Task 4 run. A proposal counts once per need; duplicates count against precision. Need is matched on sources plus keywords.",
+ "E02":[{"need":"update comparison or research after corrected response","words":["comparison","research","brief","response","payment date","corrected"]},{"need":"track Meera's bank material","words":["bank"]},{"need":"certificate copy follow-up or clarification","words":["certificate"]}],
+ "E05":[{"need":"hearing reminder or timing clarification","words":["hearing","reminder"]},{"need":"follow up outstanding bank entries","words":["bank"]}],
+ "E08":[{"need":"revise the reminder for the amended notice","words":["hearing","reminder"]}]}

@@ -1,0 +1,130 @@
+[
+ {
+  "key": "t1",
+  "name": "Task 1: orchestration",
+  "done": 8,
+  "planned": 8,
+  "state": "complete",
+  "note": "One run per cell. A harness bug cut some first runs short. The three multi-agent drafts were requested again. The single agent was rerun on 2 of 2 requests."
+ },
+ {
+  "key": "t2",
+  "name": "Task 2: memory and model configuration",
+  "done": 11,
+  "planned": 11,
+  "state": "complete",
+  "note": "One build of the matter, 8 strategy answers, 2 answers at a second reasoning setting."
+ },
+ {
+  "key": "t3",
+  "name": "Task 3: investigation",
+  "done": 9,
+  "planned": 9,
+  "state": "complete",
+  "note": "All runs are done. Legal correctness of the findings still needs a person."
+ },
+ {
+  "key": "t4",
+  "name": "Task 4: workflow and recovery",
+  "done": 6,
+  "planned": 6,
+  "state": "complete",
+  "note": "Real worker kills."
+ },
+ {
+  "key": "story",
+  "name": "Task 4: connected story",
+  "done": 1,
+  "planned": 1,
+  "state": "complete",
+  "note": "All 16 events ran. The briefs at E01 and E03 were cut short by a harness bug, since fixed, and have not been rerun."
+ },
+ {
+  "key": "t5",
+  "name": "Task 5: prompt versions",
+  "done": 12,
+  "planned": 12,
+  "state": "complete",
+  "note": "Development and frozen stress cases."
+ },
+ {
+  "key": "evaluators",
+  "name": "Task 5: evaluators",
+  "done": 8,
+  "planned": 8,
+  "state": "complete",
+  "note": "Four evaluators on the same 8 frozen traces."
+ },
+ {
+  "key": "ablation",
+  "name": "Ablation: verifier removed",
+  "done": 0,
+  "planned": 6,
+  "state": "not started",
+  "note": "Three cases with and without the verifier."
+ },
+ {
+  "key": "budget",
+  "name": "Reduced budget",
+  "done": 1,
+  "planned": 2,
+  "state": "incomplete",
+  "note": "Three model calls instead of seven."
+ },
+ {
+  "key": "lesson",
+  "name": "Lesson transfer",
+  "done": 1,
+  "planned": 3,
+  "state": "incomplete",
+  "note": "Learn once, then test without and with the lesson."
+ },
+ {
+  "key": "command",
+  "name": "Command Center, real run",
+  "done": 1,
+  "planned": 1,
+  "state": "complete",
+  "note": "Started from the page in a browser."
+ },
+ {
+  "key": "common",
+  "name": "Benchmark: proposed system",
+  "done": 12,
+  "planned": 12,
+  "state": "complete",
+  "note": "First pass, v1 code."
+ },
+ {
+  "key": "common",
+  "name": "Benchmark: fair baseline",
+  "done": 1,
+  "planned": 12,
+  "state": "incomplete",
+  "note": "Hidden from charts until all 12 are done."
+ },
+ {
+  "key": "common_first_pass",
+  "name": "Benchmark: first baseline run",
+  "done": 12,
+  "planned": 12,
+  "state": "complete",
+  "note": "Kept for the record. Its setup was unfair, so do not compare it."
+ },
+ {
+  "key": "repeats",
+  "name": "Repeats: proposed system",
+  "done": 6,
+  "planned": 6,
+  "state": "complete",
+  "note": "C10 and C12, three times each."
+ },
+ {
+  "key": "repeats",
+  "name": "Repeats: baseline",
+  "done": 0,
+  "planned": 6,
+  "state": "not started",
+  "note": "C10 and C12, three times each."
+ }
+]

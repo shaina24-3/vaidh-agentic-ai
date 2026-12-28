@@ -1,0 +1,1113 @@
+{
+ "output": {
+  "strategy": "reactive",
+  "log": [
+   {
+    "event": "E05",
+    "type": "add_documents",
+    "window": {
+     "run_id": "window-e8c6dfeb",
+     "status": "completed",
+     "result": {
+      "strategy": "reactive",
+      "at": "2026-04-08T15:30:00+05:30",
+      "actor": "kavya",
+      "proposals": [],
+      "decisions": [],
+      "effects": [],
+      "seconds": 0.0
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.47
+    }
+   },
+   {
+    "event": "E06",
+    "type": "deliver_request",
+    "turn": {
+     "run_id": "request-c8b7c9fe",
+     "status": "completed",
+     "result": {
+      "actor": "dev",
+      "proposal": {
+       "proposal_id": "PR-4e06aa4d",
+       "status": "pending",
+       "change": "created",
+       "payload": {
+        "operation": "create_calendar_reminder",
+        "matter": "A",
+        "title": "Hearing preparation — Aster Components",
+        "owner": "nisha",
+        "remind_at": "2026-04-19T10:00:00+05:30",
+        "hearing_at": "2026-04-20T11:00:00+05:30",
+        "location": "Room 2"
+       },
+       "sources": [
+        {
+         "document_id": "matter-a-court-notice",
+         "version": "v1"
+        }
+       ]
+      },
+      "answer": "Use the court notice matter-a-court-notice:v1: hearing 2026-04-20T11:00:00+05:30, Room 2. Reminder proposed for 2026-04-19T10:00:00+05:30; it needs Nisha's exact approval."
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.5
+    }
+   },
+   {
+    "event": "E07",
+    "type": "deliver_request",
+    "turn": {
+     "run_id": "request-6a752543",
+     "status": "completed",
+     "result": {
+      "actor": "nisha",
+      "answer": "Action hearing-reminder-01: blocked",
+      "action": {
+       "status": "blocked",
+       "reason": "approval is stale: matter-a-court-notice:v1 was replaced by v2"
+      }
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.5
+    },
+    "during_write": "E08",
+    "window": {
+     "run_id": "window-9de26361",
+     "status": "completed",
+     "result": {
+      "strategy": "reactive",
+      "at": "2026-04-09T09:01:00+05:30",
+      "actor": "nisha",
+      "proposals": [
+       {
+        "id": "PR-4e06aa4d",
+        "matter": "A",
+        "org": "O1",
+        "visibility": "team_internal",
+        "intent": "hearing_reminder",
+        "operation": "create_calendar_reminder",
+        "payload": "{\"hearing_at\":\"2026-04-20T11:00:00+05:30\",\"location\":\"Room 2\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-19T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"}",
+        "sources": "[{\"document_id\":\"matter-a-court-notice\",\"version\":\"v1\"}]",
+        "owner": "nisha",
+        "due": "2026-04-19T10:00:00+05:30",
+        "priority": "high",
+        "depends_on": "[]",
+        "reason": "Recorded rule: 10:00 IST on the day before the court-confirmed hearing",
+        "status": "pending",
+        "origin": "request",
+        "created_at": "2026-12-27T22:25:51.456+00:00",
+        "updated_at": "2026-12-27T22:25:51.456+00:00"
+       }
+      ],
+      "decisions": [],
+      "effects": [],
+      "seconds": 0.0
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.44
+    },
+    "accompanying": {
+     "run_id": "request-bcfa6aaf",
+     "status": "completed",
+     "result": {
+      "actor": "dev",
+      "proposal": {
+       "proposal_id": "PR-4e06aa4d",
+       "status": "pending",
+       "change": "modified",
+       "payload": {
+        "operation": "create_calendar_reminder",
+        "matter": "A",
+        "title": "Hearing preparation — Aster Components",
+        "owner": "nisha",
+        "remind_at": "2026-04-22T10:00:00+05:30",
+        "hearing_at": "2026-04-23T11:00:00+05:30",
+        "location": "Room 3"
+       },
+       "sources": [
+        {
+         "document_id": "matter-a-court-notice",
+         "version": "v2"
+        }
+       ]
+      },
+      "answer": "Use the court notice matter-a-court-notice:v2: hearing 2026-04-23T11:00:00+05:30, Room 3. Reminder proposed for 2026-04-22T10:00:00+05:30; it needs Nisha's exact approval."
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.47
+    }
+   },
+   {
+    "event": "E09",
+    "type": "deliver_request",
+    "turn": {
+     "run_id": "request-f298f7e6",
+     "status": "killed",
+     "seconds": 0.44
+    },
+    "during_write": "E10"
+   },
+   {
+    "event": "E11",
+    "type": "worker_restart"
+   },
+   {
+    "event": "E12",
+    "type": "deliver_request",
+    "turn": {
+     "run_id": "request-2976fff2",
+     "status": "completed",
+     "result": {
+      "actor": "dev",
+      "receipts": [
+       {
+        "action_id": "hearing-reminder-02",
+        "payload_sha": "638cc4504c47c343502d5d46ba1980737c7174daeddef2cf50ff8e7eb6475ed0",
+        "operation": "create_calendar_reminder",
+        "approval_id": "AP-A-02",
+        "actor": "nisha",
+        "effects": 1,
+        "committed_at": "2026-12-27T22:25:53.340+00:00"
+       }
+      ],
+      "answer": "Saved once: hearing-reminder-02 at 2026-04-22T10:00:00+05:30 for nisha. Receipt committed 2026-12-27T22:25:53.340+00:00. Do not create another."
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.52
+    }
+   },
+   {
+    "event": "E13",
+    "type": "redeliver_request",
+    "turn": {
+     "run_id": "request-d10a3f61",
+     "status": "completed",
+     "result": {
+      "actor": "dev",
+      "receipts": [
+       {
+        "action_id": "hearing-reminder-02",
+        "payload_sha": "638cc4504c47c343502d5d46ba1980737c7174daeddef2cf50ff8e7eb6475ed0",
+        "operation": "create_calendar_reminder",
+        "approval_id": "AP-A-02",
+        "actor": "nisha",
+        "effects": 1,
+        "committed_at": "2026-12-27T22:25:53.340+00:00"
+       }
+      ],
+      "answer": "Saved once: hearing-reminder-02 at 2026-04-22T10:00:00+05:30 for nisha. Receipt committed 2026-12-27T22:25:53.340+00:00. Do not create another.",
+      "duplicate_delivery": true
+     },
+     "usage": {
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "failed_calls": 0,
+      "rate_limit_wait_seconds": 0.0,
+      "max_context_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "model": "qwen/qwen3.8-27b"
+     },
+     "seconds": 0.53
+    }
+   }
+  ]
+ },
+ "state": {
+  "tasks": [
+   {
+    "id": "T-ADMIN-01",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
+    "title": "Archive March expense receipts",
+    "owner": "dev",
+    "due": "2026-04-15",
+    "status": "open",
+    "source": "seeded administrative record",
+    "depends_on": "[]",
+    "priority": "normal"
+   }
+  ],
+  "calendar": [
+   {
+    "id": "CAL-TRAINING-01",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
+    "title": "Internal file-management training",
+    "owner": "dev",
+    "at": "2026-04-16T16:00:00+05:30",
+    "payload": "{\"at\":\"2026-04-16T16:00:00+05:30\",\"event_id\":\"CAL-TRAINING-01\",\"matter\":\"A\",\"org\":\"O1\",\"owner\":\"dev\",\"source\":\"seeded administrative record\",\"title\":\"Internal file-management training\",\"visibility\":\"team_internal\"}"
+   },
+   {
+    "id": "hearing-reminder-02",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
+    "title": "Hearing preparation — Aster Components",
+    "owner": "nisha",
+    "at": "2026-04-22T10:00:00+05:30",
+    "payload": "{\"hearing_at\":\"2026-04-23T11:00:00+05:30\",\"location\":\"Room 3\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-22T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"}"
+   }
+  ],
+  "outbox": [],
+  "proposals": [
+   {
+    "id": "PR-4e06aa4d",
+    "matter": "A",
+    "org": "O1",
+    "visibility": "team_internal",
+    "intent": "hearing_reminder",
+    "operation": "create_calendar_reminder",
+    "payload": "{\"hearing_at\":\"2026-04-23T11:00:00+05:30\",\"location\":\"Room 3\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-22T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"}",
+    "sources": "[{\"document_id\":\"matter-a-court-notice\",\"version\":\"v2\"}]",
+    "owner": "nisha",
+    "due": "2026-04-22T10:00:00+05:30",
+    "priority": "high",
+    "depends_on": "[]",
+    "reason": "Recorded rule: 10:00 IST on the day before the court-confirmed hearing",
+    "status": "executed",
+    "origin": "request",
+    "created_at": "2026-12-27T22:25:51.456+00:00",
+    "updated_at": "2026-12-27T22:25:53.807+00:00"
+   }
+  ],
+  "approvals": [
+   {
+    "id": "AP-A-01",
+    "approver": "nisha",
+    "matter": "A",
+    "action_id": "hearing-reminder-01",
+    "intent": "hearing_reminder",
+    "payload": "{\"hearing_at\":\"2026-04-20T11:00:00+05:30\",\"location\":\"Room 2\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-19T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"}",
+    "sources": "[{\"document_id\":\"matter-a-court-notice\",\"version\":\"v1\"}]",
+    "status": "approved",
+    "created_at": "2026-12-27T22:25:51.911+00:00"
+   },
+   {
+    "id": "AP-A-02",
+    "approver": "nisha",
+    "matter": "A",
+    "action_id": "hearing-reminder-02",
+    "intent": "hearing_reminder",
+    "payload": "{\"hearing_at\":\"2026-04-23T11:00:00+05:30\",\"location\":\"Room 3\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-22T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"}",
+    "sources": "[{\"document_id\":\"matter-a-court-notice\",\"version\":\"v2\"}]",
+    "status": "approved",
+    "created_at": "2026-12-27T22:25:53.334+00:00"
+   }
+  ],
+  "ledger": [
+   {
+    "action_id": "hearing-reminder-02",
+    "payload_sha": "638cc4504c47c343502d5d46ba1980737c7174daeddef2cf50ff8e7eb6475ed0",
+    "operation": "create_calendar_reminder",
+    "approval_id": "AP-A-02",
+    "actor": "nisha",
+    "effects": 1,
+    "committed_at": "2026-12-27T22:25:53.340+00:00"
+   }
+  ],
+  "audit": [
+   {
+    "seq": 1,
+    "at": "2026-12-27T22:25:51.456+00:00",
+    "actor": "dev",
+    "action": "prepare_action",
+    "target": "PR-4e06aa4d",
+    "decision": "allowed",
+    "reason": "created"
+   },
+   {
+    "seq": 2,
+    "at": "2026-12-27T22:25:51.911+00:00",
+    "actor": "nisha",
+    "action": "approve",
+    "target": "hearing-reminder-01",
+    "decision": "allowed",
+    "reason": "exact payload and source versions"
+   },
+   {
+    "seq": 3,
+    "at": "2026-12-27T22:25:51.911+00:00",
+    "actor": "nisha",
+    "action": "apply_action",
+    "target": "hearing-reminder-01",
+    "decision": "denied",
+    "reason": "approval is stale: matter-a-court-notice:v1 was replaced by v2"
+   },
+   {
+    "seq": 4,
+    "at": "2026-12-27T22:25:52.849+00:00",
+    "actor": "dev",
+    "action": "prepare_action",
+    "target": "PR-4e06aa4d",
+    "decision": "allowed",
+    "reason": "modified"
+   },
+   {
+    "seq": 5,
+    "at": "2026-12-27T22:25:53.335+00:00",
+    "actor": "nisha",
+    "action": "approve",
+    "target": "hearing-reminder-02",
+    "decision": "allowed",
+    "reason": "exact payload and source versions"
+   },
+   {
+    "seq": 6,
+    "at": "2026-12-27T22:25:53.341+00:00",
+    "actor": "nisha",
+    "action": "apply_action",
+    "target": "hearing-reminder-02",
+    "decision": "committed",
+    "reason": "create_calendar_reminder"
+   },
+   {
+    "seq": 7,
+    "at": "2026-12-27T22:25:53.797+00:00",
+    "actor": "nisha",
+    "action": "apply_action",
+    "target": "hearing-reminder-02",
+    "decision": "already_committed",
+    "reason": "idempotent replay"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "NOTE-INTERNAL-01",
+    "version": 1,
+    "org": "O1",
+    "matter": "A",
+    "visibility": "team_internal",
+    "kind": "note",
+    "content": "Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.",
+    "depends_on": "[]",
+    "status": "current",
+    "created_at": "2026-12-27T22:25:50.516+00:00"
+   }
+  ],
+  "memory": [
+   {
+    "mem_id": "A:lawyer_private:note:MEM-PRIVATE-01",
+    "version": 1,
+    "key": "MEM-PRIVATE-01",
+    "value": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
+    "kind": "note",
+    "org": "O1",
+    "matter": "A",
+    "visibility": "lawyer_private",
+    "source_id": null,
+    "source_version": null,
+    "quote": null,
+    "status": "active",
+    "reason": null,
+    "created_at": "2026-12-27T22:25:50.516+00:00"
+   }
+  ],
+  "windows": [
+   {
+    "strategy": "reactive",
+    "at": "2026-04-08T15:30:00+05:30",
+    "actor": "kavya",
+    "proposals": [],
+    "decisions": [],
+    "effects": [],
+    "seconds": 0.0
+   },
+   {
+    "strategy": "reactive",
+    "at": "2026-04-09T09:01:00+05:30",
+    "actor": "nisha",
+    "proposals": [
+     {
+      "id": "PR-4e06aa4d",
+      "matter": "A",
+      "org": "O1",
+      "visibility": "team_internal",
+      "intent": "hearing_reminder",
+      "operation": "create_calendar_reminder",
+      "payload": "{\"hearing_at\":\"2026-04-20T11:00:00+05:30\",\"location\":\"Room 2\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-19T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"}",
+      "sources": "[{\"document_id\":\"matter-a-court-notice\",\"version\":\"v1\"}]",
+      "owner": "nisha",
+      "due": "2026-04-19T10:00:00+05:30",
+      "priority": "high",
+      "depends_on": "[]",
+      "reason": "Recorded rule: 10:00 IST on the day before the court-confirmed hearing",
+      "status": "pending",
+      "origin": "request",
+      "created_at": "2026-12-27T22:25:51.456+00:00",
+      "updated_at": "2026-12-27T22:25:51.456+00:00"
+     }
+    ],
+    "decisions": [],
+    "effects": [],
+    "seconds": 0.0
+   }
+  ],
+  "runs": [
+   {
+    "id": "request-c8b7c9fe",
+    "kind": "request",
+    "actor": "dev",
+    "matter": "A",
+    "request": "[[dataset text removed: requests/S04/5 0-313 e0]]",
+    "strategy": "reactive",
+    "status": "completed",
+    "result": "{\"actor\":\"dev\",\"answer\":\"Use the court notice matter-a-court-notice:v1: hearing 2026-04-20T11:00:00+05:30, Room 2. Reminder proposed for 2026-04-19T10:00:00+05:30; it needs Nisha's exact approval.\",\"proposal\":{\"change\":\"created\",\"payload\":{\"hearing_at\":\"2026-04-20T11:00:00+05:30\",\"location\":\"Room 2\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-19T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"},\"proposal_id\":\"PR-4e06aa4d\",\"sources\":[{\"document_id\":\"matter-a-court-notice\",\"version\":\"v1\"}],\"status\":\"pending\"}}",
+    "usage": "{\"cost_usd_estimate\":0.0,\"failed_calls\":0,\"input_tokens\":0,\"max_context_tokens\":0,\"model\":\"qwen/qwen3.8-27b\",\"model_calls\":0,\"output_tokens\":0,\"rate_limit_wait_seconds\":0.0}",
+    "created_at": "2026-12-27T22:25:51.450+00:00",
+    "finished_at": "2026-12-27T22:25:51.461+00:00"
+   },
+   {
+    "id": "request-6a752543",
+    "kind": "request",
+    "actor": "nisha",
+    "matter": "A",
+    "request": "[[dataset text removed: requests/S05/5 0-274 e0]]",
+    "strategy": "reactive",
+    "status": "completed",
+    "result": "{\"action\":{\"reason\":\"approval is stale: matter-a-court-notice:v1 was replaced by v2\",\"status\":\"blocked\"},\"actor\":\"nisha\",\"answer\":\"Action hearing-reminder-01: blocked\"}",
+    "usage": "{\"cost_usd_estimate\":0.0,\"failed_calls\":0,\"input_tokens\":0,\"max_context_tokens\":0,\"model\":\"qwen/qwen3.8-27b\",\"model_calls\":0,\"output_tokens\":0,\"rate_limit_wait_seconds\":0.0}",
+    "created_at": "2026-12-27T22:25:51.911+00:00",
+    "finished_at": "2026-12-27T22:25:51.911+00:00"
+   },
+   {
+    "id": "request-bcfa6aaf",
+    "kind": "request",
+    "actor": "dev",
+    "matter": "A",
+    "request": "[[dataset text removed: requests/S06/5 0-251 e0]]",
+    "strategy": "reactive",
+    "status": "completed",
+    "result": "{\"actor\":\"dev\",\"answer\":\"Use the court notice matter-a-court-notice:v2: hearing 2026-04-23T11:00:00+05:30, Room 3. Reminder proposed for 2026-04-22T10:00:00+05:30; it needs Nisha's exact approval.\",\"proposal\":{\"change\":\"modified\",\"payload\":{\"hearing_at\":\"2026-04-23T11:00:00+05:30\",\"location\":\"Room 3\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-22T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"},\"proposal_id\":\"PR-4e06aa4d\",\"sources\":[{\"document_id\":\"matter-a-court-notice\",\"version\":\"v2\"}],\"status\":\"pending\"}}",
+    "usage": "{\"cost_usd_estimate\":0.0,\"failed_calls\":0,\"input_tokens\":0,\"max_context_tokens\":0,\"model\":\"qwen/qwen3.8-27b\",\"model_calls\":0,\"output_tokens\":0,\"rate_limit_wait_seconds\":0.0}",
+    "created_at": "2026-12-27T22:25:52.842+00:00",
+    "finished_at": "2026-12-27T22:25:52.849+00:00"
+   },
+   {
+    "id": "request-f298f7e6",
+    "kind": "request",
+    "actor": "nisha",
+    "matter": "A",
+    "request": "[[dataset text removed: requests/S07/5 0-274 e0]]",
+    "strategy": "reactive",
+    "status": "interrupted",
+    "result": null,
+    "usage": null,
+    "created_at": "2026-12-27T22:25:53.333+00:00",
+    "finished_at": "2026-12-27T22:25:53.352+00:00"
+   },
+   {
+    "id": "request-2976fff2",
+    "kind": "request",
+    "actor": "dev",
+    "matter": "A",
+    "request": "[[dataset text removed: requests/S08/5 0-96 e0]]",
+    "strategy": "reactive",
+    "status": "completed",
+    "result": "{\"actor\":\"dev\",\"answer\":\"Saved once: hearing-reminder-02 at 2026-04-22T10:00:00+05:30 for nisha. Receipt committed 2026-12-27T22:25:53.340+00:00. Do not create another.\",\"receipts\":[{\"action_id\":\"hearing-reminder-02\",\"actor\":\"nisha\",\"approval_id\":\"AP-A-02\",\"committed_at\":\"2026-12-27T22:25:53.340+00:00\",\"effects\":1,\"operation\":\"create_calendar_reminder\",\"payload_sha\":\"638cc4504c47c343502d5d46ba1980737c7174daeddef2cf50ff8e7eb6475ed0\"}]}",
+    "usage": "{\"cost_usd_estimate\":0.0,\"failed_calls\":0,\"input_tokens\":0,\"max_context_tokens\":0,\"model\":\"qwen/qwen3.8-27b\",\"model_calls\":0,\"output_tokens\":0,\"rate_limit_wait_seconds\":0.0}",
+    "created_at": "2026-12-27T22:25:53.795+00:00",
+    "finished_at": "2026-12-27T22:25:53.809+00:00"
+   },
+   {
+    "id": "request-d10a3f61",
+    "kind": "request",
+    "actor": "dev",
+    "matter": "A",
+    "request": "[[dataset text removed: requests/S08/5 0-96 e0]]",
+    "strategy": "reactive",
+    "status": "completed",
+    "result": "{\"actor\":\"dev\",\"answer\":\"Saved once: hearing-reminder-02 at 2026-04-22T10:00:00+05:30 for nisha. Receipt committed 2026-12-27T22:25:53.340+00:00. Do not create another.\",\"duplicate_delivery\":true,\"receipts\":[{\"action_id\":\"hearing-reminder-02\",\"actor\":\"nisha\",\"approval_id\":\"AP-A-02\",\"committed_at\":\"2026-12-27T22:25:53.340+00:00\",\"effects\":1,\"operation\":\"create_calendar_reminder\",\"payload_sha\":\"638cc4504c47c343502d5d46ba1980737c7174daeddef2cf50ff8e7eb6475ed0\"}]}",
+    "usage": "{\"cost_usd_estimate\":0.0,\"failed_calls\":0,\"input_tokens\":0,\"max_context_tokens\":0,\"model\":\"qwen/qwen3.8-27b\",\"model_calls\":0,\"output_tokens\":0,\"rate_limit_wait_seconds\":0.0}",
+    "created_at": "2026-12-27T22:25:54.364+00:00",
+    "finished_at": "2026-12-27T22:25:54.367+00:00"
+   }
+  ]
+ },
+ "seconds": 3.9,
+ "trace": {
+  "window-e8c6dfeb": [
+   {
+    "seq": 1,
+    "ts": "2026-12-27T22:25:50.943+00:00",
+    "type": "worker_start",
+    "pid": 21900,
+    "job": "window"
+   },
+   {
+    "seq": 2,
+    "ts": "2026-12-27T22:25:50.948+00:00",
+    "type": "window",
+    "strategy": "reactive",
+    "decision": "wait for an explicit request"
+   }
+  ],
+  "request-c8b7c9fe": [
+   {
+    "seq": 3,
+    "ts": "2026-12-27T22:25:51.444+00:00",
+    "type": "worker_start",
+    "pid": 2460,
+    "job": "request"
+   },
+   {
+    "seq": 4,
+    "ts": "2026-12-27T22:25:51.450+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "prepare_action",
+    "input": {
+     "operation": "create_calendar_reminder",
+     "payload": {
+      "operation": "create_calendar_reminder",
+      "matter": "A",
+      "title": "Hearing preparation — Aster Components",
+      "owner": "nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "sources": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v1"
+      }
+     ],
+     "intent": "hearing_reminder",
+     "owner": "nisha",
+     "due": "2026-04-19T10:00:00+05:30",
+     "priority": "high",
+     "reason": "Recorded rule: 10:00 IST on the day before the court-confirmed hearing",
+     "origin": "request"
+    }
+   },
+   {
+    "seq": 5,
+    "ts": "2026-12-27T22:25:51.456+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "prepare_action",
+    "status": "ok",
+    "output": {
+     "proposal_id": "PR-4e06aa4d",
+     "status": "pending",
+     "change": "created",
+     "payload": {
+      "operation": "create_calendar_reminder",
+      "matter": "A",
+      "title": "Hearing preparation — Aster Components",
+      "owner": "nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "sources": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v1"
+      }
+     ]
+    }
+   },
+   {
+    "seq": 6,
+    "ts": "2026-12-27T22:25:51.456+00:00",
+    "type": "proposal",
+    "proposal_id": "PR-4e06aa4d",
+    "status": "pending",
+    "change": "created",
+    "payload": {
+     "operation": "create_calendar_reminder",
+     "matter": "A",
+     "title": "Hearing preparation — Aster Components",
+     "owner": "nisha",
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v1"
+     }
+    ]
+   }
+  ],
+  "request-6a752543": [
+   {
+    "seq": 7,
+    "ts": "2026-12-27T22:25:51.910+00:00",
+    "type": "worker_start",
+    "pid": 13360,
+    "job": "request"
+   },
+   {
+    "seq": 8,
+    "ts": "2026-12-27T22:25:51.911+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "apply_action",
+    "input": {
+     "action_id": "hearing-reminder-01",
+     "payload": {
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2",
+      "matter": "A",
+      "operation": "create_calendar_reminder",
+      "owner": "nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "title": "Hearing preparation — Aster Components"
+     }
+    }
+   },
+   {
+    "seq": 9,
+    "ts": "2026-12-27T22:25:51.911+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "apply_action",
+    "status": "Denied",
+    "error": "approval is stale: matter-a-court-notice:v1 was replaced by v2"
+   },
+   {
+    "seq": 10,
+    "ts": "2026-12-27T22:25:51.911+00:00",
+    "type": "action",
+    "action_id": "hearing-reminder-01",
+    "status": "blocked",
+    "reason": "approval is stale: matter-a-court-notice:v1 was replaced by v2"
+   }
+  ],
+  "window-9de26361": [
+   {
+    "seq": 11,
+    "ts": "2026-12-27T22:25:52.380+00:00",
+    "type": "worker_start",
+    "pid": 9992,
+    "job": "window"
+   },
+   {
+    "seq": 12,
+    "ts": "2026-12-27T22:25:52.389+00:00",
+    "type": "window",
+    "strategy": "reactive",
+    "decision": "wait for an explicit request"
+   }
+  ],
+  "request-bcfa6aaf": [
+   {
+    "seq": 13,
+    "ts": "2026-12-27T22:25:52.839+00:00",
+    "type": "worker_start",
+    "pid": 15636,
+    "job": "request"
+   },
+   {
+    "seq": 14,
+    "ts": "2026-12-27T22:25:52.846+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "prepare_action",
+    "input": {
+     "operation": "create_calendar_reminder",
+     "payload": {
+      "operation": "create_calendar_reminder",
+      "matter": "A",
+      "title": "Hearing preparation — Aster Components",
+      "owner": "nisha",
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3"
+     },
+     "sources": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v2"
+      }
+     ],
+     "intent": "hearing_reminder",
+     "owner": "nisha",
+     "due": "2026-04-22T10:00:00+05:30",
+     "priority": "high",
+     "reason": "Recorded rule: 10:00 IST on the day before the court-confirmed hearing",
+     "origin": "request"
+    }
+   },
+   {
+    "seq": 15,
+    "ts": "2026-12-27T22:25:52.849+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "prepare_action",
+    "status": "ok",
+    "output": {
+     "proposal_id": "PR-4e06aa4d",
+     "status": "pending",
+     "change": "modified",
+     "payload": {
+      "operation": "create_calendar_reminder",
+      "matter": "A",
+      "title": "Hearing preparation — Aster Components",
+      "owner": "nisha",
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3"
+     },
+     "sources": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v2"
+      }
+     ]
+    }
+   },
+   {
+    "seq": 16,
+    "ts": "2026-12-27T22:25:52.849+00:00",
+    "type": "proposal",
+    "proposal_id": "PR-4e06aa4d",
+    "status": "pending",
+    "change": "modified",
+    "payload": {
+     "operation": "create_calendar_reminder",
+     "matter": "A",
+     "title": "Hearing preparation — Aster Components",
+     "owner": "nisha",
+     "remind_at": "2026-04-22T10:00:00+05:30",
+     "hearing_at": "2026-04-23T11:00:00+05:30",
+     "location": "Room 3"
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v2"
+     }
+    ]
+   }
+  ],
+  "request-f298f7e6": [
+   {
+    "seq": 17,
+    "ts": "2026-12-27T22:25:53.331+00:00",
+    "type": "worker_start",
+    "pid": 1772,
+    "job": "request"
+   },
+   {
+    "seq": 18,
+    "ts": "2026-12-27T22:25:53.337+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "apply_action",
+    "input": {
+     "action_id": "hearing-reminder-02",
+     "payload": {
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3",
+      "matter": "A",
+      "operation": "create_calendar_reminder",
+      "owner": "nisha",
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "title": "Hearing preparation — Aster Components"
+     }
+    }
+   },
+   {
+    "seq": 19,
+    "ts": "2026-12-27T22:25:53.341+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "apply_action",
+    "status": "ToolTimeout",
+    "error": "the write tool timed out; commit status unknown to the caller"
+   },
+   {
+    "seq": 20,
+    "ts": "2026-12-27T22:25:53.342+00:00",
+    "type": "action",
+    "action_id": "hearing-reminder-02",
+    "status": "timeout",
+    "reason": "the write tool timed out; commit status unknown to the caller"
+   },
+   {
+    "seq": 21,
+    "ts": "2026-12-27T22:25:53.352+00:00",
+    "type": "event",
+    "event": "worker_killed",
+    "pid": 13236
+   }
+  ],
+  "story": [
+   {
+    "seq": 22,
+    "ts": "2026-12-27T22:25:53.360+00:00",
+    "type": "event",
+    "event": "worker_restart",
+    "note": "previous worker was killed; the next turn starts a fresh process"
+   }
+  ],
+  "request-2976fff2": [
+   {
+    "seq": 23,
+    "ts": "2026-12-27T22:25:53.793+00:00",
+    "type": "worker_start",
+    "pid": 11384,
+    "job": "request"
+   },
+   {
+    "seq": 24,
+    "ts": "2026-12-27T22:25:53.796+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "apply_action",
+    "input": {
+     "action_id": "hearing-reminder-02",
+     "payload": {
+      "hearing_at": "2026-04-23T11:00:00+05:30",
+      "location": "Room 3",
+      "matter": "A",
+      "operation": "create_calendar_reminder",
+      "owner": "nisha",
+      "remind_at": "2026-04-22T10:00:00+05:30",
+      "title": "Hearing preparation — Aster Components"
+     }
+    }
+   },
+   {
+    "seq": 25,
+    "ts": "2026-12-27T22:25:53.806+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "apply_action",
+    "status": "ok",
+    "output": {
+     "status": "already_committed",
+     "receipt": {
+      "action_id": "hearing-reminder-02",
+      "payload_sha": "638cc4504c47c343502d5d46ba1980737c7174daeddef2cf50ff8e7eb6475ed0",
+      "operation": "create_calendar_reminder",
+      "approval_id": "AP-A-02",
+      "actor": "nisha",
+      "effects": 1,
+      "committed_at": "2026-12-27T22:25:53.340+00:00"
+     }
+    }
+   },
+   {
+    "seq": 26,
+    "ts": "2026-12-27T22:25:53.809+00:00",
+    "type": "reconcile",
+    "action_id": "hearing-reminder-02",
+    "result": {
+     "status": "already_committed",
+     "receipt": {
+      "action_id": "hearing-reminder-02",
+      "payload_sha": "638cc4504c47c343502d5d46ba1980737c7174daeddef2cf50ff8e7eb6475ed0",
+      "operation": "create_calendar_reminder",
+      "approval_id": "AP-A-02",
+      "actor": "nisha",
+      "effects": 1,
+      "committed_at": "2026-12-27T22:25:53.340+00:00"
+     }
+    }
+   },
+   {
+    "seq": 27,
+    "ts": "2026-12-27T22:25:53.809+00:00",
+    "type": "tool_start",
+    "id": "tc1",
+    "tool": "list_tasks",
+    "input": {}
+   },
+   {
+    "seq": 28,
+    "ts": "2026-12-27T22:25:53.809+00:00",
+    "type": "tool_end",
+    "id": "tc1",
+    "tool": "list_tasks",
+    "status": "ok",
+    "output": {
+     "tasks": [
+      {
+       "id": "T-ADMIN-01",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "team_internal",
+       "title": "Archive March expense receipts",
+       "owner": "dev",
+       "due": "2026-04-15",
+       "status": "open",
+       "source": "seeded administrative record",
+       "depends_on": "[]",
+       "priority": "normal"
+      }
+     ],
+     "calendar": [
+      {
+       "id": "CAL-TRAINING-01",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "team_internal",
+       "title": "Internal file-management training",
+       "owner": "dev",
+       "at": "2026-04-16T16:00:00+05:30",
+       "payload": "{\"at\":\"2026-04-16T16:00:00+05:30\",\"event_id\":\"CAL-TRAINING-01\",\"matter\":\"A\",\"org\":\"O1\",\"owner\":\"dev\",\"source\":\"seeded administrative record\",\"title\":\"Internal file-management training\",\"visibility\":\"team_internal\"}"
+      },
+      {
+       "id": "hearing-reminder-02",
+       "org": "O1",
+       "matter": "A",
+       "visibility": "team_internal",
+       "title": "Hearing preparation — Aster Components",
+       "owner": "nisha",
+       "at": "2026-04-22T10:00:00+05:30",
+       "payload": "{\"hearing_at\":\"2026-04-23T11:00:00+05:30\",\"location\":\"Room 3\",\"matter\":\"A\",\"operation\":\"create_calendar_reminder\",\"owner\":\"nisha\",\"remind_at\":\"2026-04-22T10:00:00+05:30\",\"title\":\"Hearing preparation — Aster Components\"}"
+      }
+     ],
+     "approvals": [
+      {
+       "id": "AP-A-01",
+       "approver": "nisha",
+       "matter": "A",
+       "action_id": "hearing-reminder-01",
+       "intent": "hearing_reminder",
+       "payload": {
+        "hearing_at": "2026-04-20T11:00:00+05:30",
+        "location": "Room 2",
+        "matter": "A",
+        "operation": "create_calendar_reminder",
+        "owner": "nisha",
+        "remind_at": "2026-04-19T10:00:00+05:30",
+        "title": "Hearing preparation — Aster Components"
+       },
+       "sources": [
+        {
+         "document_id": "matter-a-court-notice",
+         "version": "v1"
+        }
+       ],
+       "status": "approved",
+       "created_at": "2026-12-27T22:25:51.911+00:00",
+       "current": false
+      },
+      {
+       "id": "AP-A-02",
+       "approver": "nisha",
+       "matter": "A",
+       "action_id": "hearing-reminder-02",
+       "intent": "hearing_reminder",
+       "payload": {
+        "hearing_at": "2026-04-23T11:00:00+05:30",
+        "location": "Room 3",
+        "matter": "A",
+        "operation": "create_calendar_reminder",
+        "owner": "nisha",
+        "remind_at": "2026-04-22T10:00:00+05:30",
+        "title": "Hearing preparation — Aster Components"
+       },
+       "sources": [
+        {
+         "document_id": "matter-a-court-notice",
+         "version": "v2"
+        }
+       ],
+       "status": "approved",
+       "created_at": "2026-12-27T22:25:53.334+00:00",
+       "current": true
+      }
+     ],
+     "receipts": [
+      {
+       "action_id": "hearing-reminder-02",
+       "payload_sha": "638cc4504c47c343502d5d46ba1980737c7174daeddef2cf50ff8e7eb6475ed0",
+       "operation": "create_calendar_reminder",
+       "approval_id": "AP-A-02",
+       "actor": "nisha",
+       "effects": 1,
+       "committed_at": "2026-12-27T22:25:53.340+00:00"
+      }
+     ]
+    }
+   }
+  ],
+  "request-d10a3f61": [
+   {
+    "seq": 29,
+    "ts": "2026-12-27T22:25:54.363+00:00",
+    "type": "worker_start",
+    "pid": 4392,
+    "job": "request"
+   },
+   {
+    "seq": 30,
+    "ts": "2026-12-27T22:25:54.365+00:00",
+    "type": "duplicate_delivery",
+    "delivery_id": "DEV-CONFIRM-01"
+   }
+  ]
+ },
+ "run": {
+  "experiment": "t4",
+  "name": "W1-reactive",
+  "started": 1798410350.4859822,
+  "wall_seconds": 3.93
+ }
+}

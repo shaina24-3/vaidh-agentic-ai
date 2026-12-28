@@ -1,0 +1,5 @@
+# Keep every file byte for byte. Otherwise Git for Windows rewrites line endings, which would change the raw results
+* -text
+
+# The published run logs leave out text copied from the supplied dataset, and a private Groq account ID. The local results stay as recorded. See experiments/dataset_text.py
+results/** filter=public-copy
